@@ -1,0 +1,6 @@
+{
+  "module": "r3_validators",
+  "code": "R3 admission and atomicity validators: SourceAdmissionValidator, EvidenceAdmissionValidator, AtomicityValidator, NumericValidator. See src/researcher_core/r3_validators.py",
+  "description": "R3 admission and atomic validation (4 validators)",
+  "notes": "orchestrator fallback: subagent coder-worker unavailable (BAD_GATEWAY x2); code written deterministically; tester+reviewer still dispatched"
+}

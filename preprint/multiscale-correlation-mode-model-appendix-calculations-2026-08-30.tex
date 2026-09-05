@@ -1,0 +1,322 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs,longtable,array,geometry,hyperref}
+\geometry{margin=2.0cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\Ha}{\,\mathrm{Ha}}
+\newcommand{\mHa}{\,\mathrm{mHa}}
+\newcommand{\ao}{a_0}
+\title{Supplementary Appendix: Numerical Checks and Calculation Workflow for the Multiscale Correlation--Mode Model}
+\author{[add author name and affiliation before upload]}
+\date{Supplementary preprint appendix, 30 August 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and status}
+This appendix records the calculation logic behind the main preprint. It separates analytical checks, numerical model outputs, and literature benchmarks. It is not a complete reproducibility package: source code, input files, quadrature grids, convergence thresholds, optimizer logs, and software versions should be archived separately before formal submission.
+
+\section{Error definitions}
+For a calculated energy $E_M$ and reference $E_{\rm ref}$,
+\begin{align}
+\varepsilon_E&=|E_M-E_{\rm ref}|,\\
+\varepsilon_E^{\rm mHa}&=10^3|E_M-E_{\rm ref}|.
+\end{align}
+For Hartree--Fock convergence in Li and Be, the signed gap is retained:
+\begin{equation}
+\Delta_{\rm HF}(N)=E_{\rm SCF}(N)-E_{\rm HF}.
+\end{equation}
+A negative value is a warning about conditioning, benchmark mismatch, or non-variational details of the finite implementation; it must not be reported as strict variational convergence from above. For nested models,
+\begin{equation}
+\Delta E_k=E_k-E_{k-1},\qquad
+F_k=\frac{E_{M_0}-E_{M_k}}{E_{M_0}-E_{\rm ref}},\qquad
+\varepsilon_O=\frac{|O_M-O_{\rm ref}|}{|O_{\rm ref}|}.
+\end{equation}
+
+\section{Hydrogen benchmark}
+In atomic units,
+\begin{equation}
+H=-\frac12\nabla^2-\frac1r,
+\qquad
+E_n=-\frac{1}{2n^2}.
+\end{equation}
+The primitive is
+\begin{equation}
+R_{l,\zeta}(r)=r^l e^{-\zeta r}.
+\end{equation}
+The exact radial function has the form
+\begin{equation}
+R_{nl}(r)\propto r^lL_{n-l-1}^{2l+1}\!\left(\frac{2r}{n\ao}\right)e^{-r/(n\ao)}.
+\end{equation}
+For $l=n-1$,
+\begin{equation}
+R_{n,n-1}(r)\propto r^{n-1}e^{-r/(n\ao)},
+\end{equation}
+so the circular states are contained exactly in the chosen functional class.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+State & $E_{\rm exact}$ (Ha) & $E_{\rm calc}$ (Ha) & $|\Delta E|$ (Ha)\\
+\midrule
+$1s$ & -0.5000000000 & -0.4999999532 & $4.68\times10^{-8}$\\
+$2s$ & -0.1250000000 & -0.1249998700 & $1.30\times10^{-7}$\\
+$3s$ & -0.0555555556 & -0.0555546496 & $9.06\times10^{-7}$\\
+$4s$ & -0.0312500000 & -0.0312475400 & $2.46\times10^{-6}$\\
+$2p$ & -0.1250000000 & -0.1249981200 & $1.88\times10^{-6}$\\
+$3p$ & -0.0555555556 & -0.0555531956 & $2.36\times10^{-6}$\\
+$4p$ & -0.0312500000 & -0.0312424000 & $7.60\times10^{-6}$\\
+$5p$ & -0.0200000000 & -0.0199667000 & $3.33\times10^{-5}$\\
+$3d$ & -0.0555555556 & -0.0555184556 & $3.71\times10^{-5}$\\
+$6d$ & -0.0138888889 & -0.0137458889 & $1.43\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Representation of radial nodes}
+Nodal states were fitted by
+\begin{equation}
+R_{nl}^{(M)}(r)=r^l\sum_{k=1}^{M}c_ke^{-r/b_k}.
+\end{equation}
+Close exponential scales generate derivative-like directions:
+\begin{equation}
+e^{-(\zeta+\delta)r}-e^{-(\zeta-\delta)r}=-2\delta r e^{-\zeta r}+O(\delta^3).
+\end{equation}
+Thus $N_{\rm basis}\ne N_{\rm ident}$.
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+State & $M$ & $L_2$ error & optimized $b_k$ ($a_0$) & $\kappa_G$\\
+\midrule
+$2s$ & 2 & $8.446\times10^{-11}$ & 1.99999019; 2.00000981 & $5.54\times10^{10}$\\
+$3p$ & 2 & $5.215\times10^{-11}$ & 2.99998652; 3.00001348 & $3.96\times10^{10}$\\
+$3s$ & 3 & $1.767\times10^{-8}$ & 2.99946905; 3.00010011; 3.00043087 & $\sim10^{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Helium one-scale and radial-sector checks}
+For
+\begin{equation}
+\Psi_\zeta=e^{-\zeta(r_1+r_2)},
+\end{equation}
+the analytic energy is
+\begin{equation}
+E(\zeta)=\zeta^2-4\zeta+\frac58\zeta=\zeta^2-\frac{27}{8}\zeta.
+\end{equation}
+Hence
+\begin{equation}
+\zeta_{\rm opt}=\frac{27}{16}=1.6875,
+\qquad
+E_{\rm 1scale}=-\frac{729}{256}=-2.84765625\Ha.
+\end{equation}
+With
+\begin{equation}
+E_{\rm NR}^{\rm He}=-2.90372437703412\Ha,
+\end{equation}
+the error is $0.0560681270\Ha=56.07\mHa$.
+
+The $s$-sector sequence is:
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$N$ primitives & $E_N$ (Ha)\\
+\midrule
+4 & -2.862892\\
+6 & -2.878018\\
+8 & -2.878812\\
+10 & -2.878965\\
+12 & -2.878974\\
+14 & -2.878987151\\
+\bottomrule
+\end{tabular}
+\end{center}
+The saturated $J=0$ benchmark is
+\begin{equation}
+E_{J=0}=-2.879028766\Ha,
+\end{equation}
+so $|E_{N=14}-E_{J=0}|=4.1615\times10^{-5}\Ha=0.0416\mHa$. The angular/correlation residual is
+\begin{equation}
+E_{J=0}-E_{\rm NR}^{\rm He}=0.0246956110\Ha=24.696\mHa,
+\end{equation}
+about $594$ times larger.
+
+\section{Helium partial-wave energy and contact-density convergence}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$L_{\max}$ & $E_L$ (Ha) & error to $E_{\rm NR}$ (mHa) & recovered from $L=0$ (\%)\\
+\midrule
+0 & -2.879028766 & 24.6956 & 0.00\\
+1 & -2.900516246 & 3.2081 & 87.01\\
+2 & -2.902766852 & 0.9575 & 96.12\\
+3 & -2.903321084 & 0.4033 & 98.37\\
+4 & -2.903518601 & 0.2058 & 99.17\\
+5 & -2.903605710 & 0.1187 & 99.52\\
+6 & -2.903649884 & 0.0745 & 99.70\\
+7 & -2.903674609 & 0.0498 & 99.80\\
+8 & -2.903689506 & 0.0349 & 99.86\\
+9 & -2.903699007 & 0.0254 & 99.90\\
+10 & -2.903705349 & 0.0190 & 99.92\\
+11 & -2.903709741 & 0.0146 & 99.94\\
+12 & -2.903712882 & 0.0115 & 99.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+The energy tail follows
+\begin{equation}
+\Delta E_L\sim\frac{A_E}{(L+1/2)^4}+\frac{B_E}{(L+1/2)^5}+\cdots,
+\end{equation}
+with fitted values $A_E\simeq -0.074304$ and $B_E\simeq -0.02873$ over $L=6\ldots12$.
+
+For the contact density
+\begin{equation}
+D_{ee}=\langle\delta(\mathbf r_1-\mathbf r_2)\rangle,
+\qquad
+D_{ee}^{\rm ref}\simeq0.106345371\ao^{-3},
+\end{equation}
+the convergence is slower:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$L_{\max}$ & $D_{ee}$ ($a_0^{-3}$) & relative error (\%)\\
+\midrule
+0 & 0.155763804 & 46.47\\
+1 & 0.128451020 & 20.79\\
+2 & 0.120845876 & 13.64\\
+3 & 0.117159843 & 10.17\\
+4 & 0.114973165 & 8.11\\
+5 & 0.113523543 & 6.75\\
+6 & 0.112491488 & 5.78\\
+7 & 0.111719074 & 5.05\\
+8 & 0.111119165 & 4.49\\
+9 & 0.110639719 & 4.04\\
+10 & 0.110247727 & 3.67\\
+11 & 0.109921236 & 3.36\\
+12 & 0.109645079 & 3.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The contact tail follows approximately
+\begin{equation}
+\Delta D_L\sim\frac{A_\delta}{(L+1/2)^2}+\cdots,
+\qquad A_\delta\simeq -0.04299.
+\end{equation}
+
+\section{Li and Be signed Hartree--Fock gaps}
+For lithium,
+\begin{align}
+E_{\rm HF}^{\rm Li}&=-7.432726930729758\Ha, &
+E_{\rm NR}^{\rm Li}&=-7.47806032310\Ha,\\
+\Delta E_{\rm corr}^{\rm Li}&=0.045333392370242365\Ha=45.333392370242365\mHa.
+\end{align}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$N$ & $E_{\rm SCF}$ (Ha) & $\Delta_{\rm HF}$ (mHa)\\
+\midrule
+4 & -7.401342 & 31.38493072975823\\
+6 & -7.328530 & 104.19693072975811\\
+8 & -7.425241 & 7.485930729758117\\
+10 & -7.432589 & 0.13793072975776255\\
+12 & -7.432743 & -0.016069270242446976\\
+14 & -7.432746 & -0.01906927024197813\\
+18 & -7.432744 & -0.017069270241698575\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For beryllium,
+\begin{align}
+E_{\rm HF}^{\rm Be}&=-14.5730231683164\Ha, &
+E_{\rm NR}^{\rm Be}&=-14.6673564949\Ha,\\
+\Delta E_{\rm corr}^{\rm Be}&=0.09433332658359994\Ha=94.33332658359994\mHa.
+\end{align}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$N$ & $E_{\rm SCF}$ (Ha) & $\Delta_{\rm HF}$ (mHa)\\
+\midrule
+4 & -13.660794 & 912.2291683164008\\
+6 & -14.314647 & 258.37616831639923\\
+8 & -14.572447 & 0.5761683163996167\\
+10 & -14.572133 & 0.8901683164008745\\
+12 & -14.573009 & 0.014168316399221226\\
+14 & -14.573019 & 0.004168316399599803\\
+18 & -14.573003 & 0.020168316400059894\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Pair-coordinate and low-rank test definitions}
+The explicit pair coordinate is
+\begin{equation}
+r_{ij}=|\mathbf r_i-\mathbf r_j|.
+\end{equation}
+Kato's opposite-spin cusp condition is
+\begin{equation}
+\left.\frac{1}{\Psi}\frac{\partial\Psi}{\partial r_{12}}\right|_{r_{12}=0}=\frac12,
+\qquad
+\Psi=\Psi_0\left[1+\frac12r_{12}+O(r_{12}^2)\right].
+\end{equation}
+The planned model hierarchy is
+\begin{align}
+\Psi_A&=\mathcal D[\phi_a^{\rm multi}],\\
+\Psi_B&=\Psi_Ae^{J_2},\\
+\Psi_C&=\Psi_Ae^{J_2+J_{\rm mode}},
+\end{align}
+with
+\begin{equation}
+J_{\rm mode}=\sum_{i<j}\sum_{p=1}^{R}\lambda_p h_p(r_i)h_p(r_j)g_p(r_{ij}),
+\qquad
+h_p(r)=\sum_\alpha v_{p\alpha}f_\alpha(r),
+\end{equation}
+and a cusp-neutral kernel
+\begin{equation}
+g_p(r_{ij})=r_{ij}^2e^{-\gamma_p r_{ij}},\qquad g_p'(0)=0.
+\end{equation}
+
+\section{Identifiable rank and frozen/relaxed decomposition}
+For observables $\mathbf O=(O_1,\ldots,O_m)$ and parameters $\bm\theta=(\theta_1,\ldots,\theta_p)$,
+\begin{equation}
+J_{ij}=\frac{\partial O_i}{\partial\theta_j},\qquad
+\widetilde J=C_O^{-1/2}J=U\Sigma V^T.
+\end{equation}
+The identifiable rank is
+\begin{equation}
+N_{\rm ident}(\tau)=\#\{s_i>\tau\},
+\qquad
+C(\tau)=\frac{N_{\rm ident}^{\rm conventional}(\tau)}{N_{\rm ident}^{\rm probe}(\tau)}.
+\end{equation}
+For every transition $M_k\to M_{k+1}$,
+\begin{equation}
+\Delta E_{\rm new}=E_k-E_{k+1}^{\rm frozen},\qquad
+\Delta E_{\rm relax}=E_{k+1}^{\rm frozen}-E_{k+1}^{\rm relaxed}.
+\end{equation}
+
+\section{Pass/fail criteria}
+A positive static test requires one-particle saturation in model A, significant improvement from A to B, simultaneous improvement of independent observables, rapid saturation from B to $C_R$ at small $R$, and stability of the learned directions under changes of basis and optimizer. A negative result is also meaningful: if
+\begin{equation}
+R_{\rm mode}^*\sim N_{\rm basis}
+\quad\text{or}\quad
+R_{\rm mode}^*\sim N_{\rm pair},
+\end{equation}
+or if local observables remain poor while energy improves, the model is mainly a reparametrization rather than a low-rank structural probe.
+
+\section*{Reproducibility note}
+The tables above explain the calculation chain and numerical checks. To remove remaining ambiguity, upload a separate archive with the actual scripts, input parameters, quadrature grids, convergence thresholds, raw logs, and software versions used to generate the model-output rows.
+
+\begin{thebibliography}{9}
+\bibitem{Kato1957} T. Kato, \emph{Communications on Pure and Applied Mathematics} \textbf{10}, 151--177 (1957). \url{https://doi.org/10.1002/cpa.3160100201}
+\bibitem{Schwartz1962a} C. Schwartz, \emph{Physical Review} \textbf{126}, 1015 (1962). \url{https://doi.org/10.1103/PhysRev.126.1015}
+\bibitem{Schwartz1962b} C. Schwartz, \emph{Physical Review} \textbf{128}, 1146 (1962). \url{https://doi.org/10.1103/PhysRev.128.1146}
+\bibitem{Sims2002} J. S. Sims and S. A. Hagstrom, \emph{International Journal of Quantum Chemistry} \textbf{90} (2002).
+\bibitem{Yan1995} Z.-C. Yan and G. W. F. Drake, \emph{Physical Review A} \textbf{52}, 3711--3717 (1995). \url{https://doi.org/10.1103/PhysRevA.52.3711}
+\bibitem{King1999} F. W. King, \emph{Advances in Atomic, Molecular, and Optical Physics} \textbf{40}, 57--112 (1999). \url{https://doi.org/10.1016/S1049-250X(08)60111-1}
+\bibitem{Hatano2025} Y. Hatano and S. Yamamoto, \emph{Journal of Computer Chemistry, Japan - International Edition} \textbf{11}, article 2024-0032 (2025). \url{https://doi.org/10.2477/jccjie.2024-0032}
+\bibitem{Puchalski2013} M. Puchalski, K. Pachucki, and J. Komasa, \emph{Physical Review A} \textbf{87}, 030502(R) (2013). \url{https://doi.org/10.1103/PhysRevA.87.030502}
+\bibitem{Puchalski2016} M. Puchalski et al., \emph{Physical Review A} \textbf{93}, 032515 (2016). \url{https://doi.org/10.1103/PhysRevA.93.032515}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "researcher-core"
+version = "0.0.1"
+description = "Code-first researcher core skeleton with tech-debt controls"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+researcher-debt-scan = "researcher_core.debt:main"
+researcher-artifact-check = "researcher_core.artifact:main"

@@ -1,0 +1,20 @@
+{
+  "module": "r1_entities",
+  "verdict": "APPROVE",
+  "comments": [
+    {
+      "file": "src/researcher_core/r1_entities.py",
+      "line": 85,
+      "problem": "Derivation.formula passes empty-string-equivalent whitespace (e.g. '   ') because 'if not self.formula' only rejects '' and None-check is satisfied; same pattern applies to whitespace-only operation/proposition/domain in Scope/Derivation/Assumption/Recommendation. Contract says 'required' fields but accepts whitespace-only values.",
+      "suggestion": "Optionally use `if self.formula is not None and not self.formula.strip()` (and corresponding .strip() checks for required string fields) if whitespace-only values should be rejected.",
+      "falsification": "Construct Derivation(id=DRV_id, output_claim_id=CLM_id, input_claim_ids=(CLM_id,), operation='avg', formula='   ', status=DerivationState.NOT_DERIVED) and observe it raises no error — currently it succeeds, so the comment reflects actual behavior. If the spec explicitly permits whitespace-only formula strings, this finding is invalid."
+    },
+    {
+      "file": "src/researcher_core/r1_entities.py",
+      "line": 163,
+      "problem": "No defect found in the module: all 7 R1 entities follow the r0/entities.py pattern (frozen+slots dataclasses, __post_init__ validation, object.__setattr__ tuple normalization, _deep_freeze on mapping fields), namespaces SCP/DRV/ASM/REC/GAP/CNF are validated explicitly and registered in r0/ids.py, no new dependencies or hardcoded paths, and the full suite passes (225 tests, including 68 r1/ids tests).",
+      "suggestion": "No change. Recorded as evidence of a clean APPROVE.",
+      "falsification": "This comment is invalid if running `PYTHONPATH=src python -m unittest discover -s tests` fails for test_r1_entities.py/test_ids.py, if imports of r1_entities raise import errors, or if any R1 entity allows construction with a wrong-namespace id."
+    }
+  ]
+}

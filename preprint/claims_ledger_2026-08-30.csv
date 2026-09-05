@@ -1,0 +1,38 @@
+claim_id,claim,value,source,status,next_check
+C001,Hydrogen primitive contains circular states exactly,"R_{n,n-1}(r) proportional r^{n-1} exp(-r/(n a0))",analytic,confirmed_analytic,none
+C002,Hydrogen 1s energy error,4.6806834408386067e-08 Ha,hydrogen_spectrum_validation.csv,confirmed_local_csv,reproduce_from_script
+C003,Hydrogen 2s energy error,1.2956857234347474e-07 Ha,hydrogen_spectrum_validation.csv,confirmed_local_csv,reproduce_from_script
+C004,Hydrogen 6d error grows on finite scale grid,0.00014291314600226382 Ha,hydrogen_spectrum_validation.csv,confirmed_local_csv,reproduce_from_script_with_grid_params
+C005,2s nodal fit small L2 error,8.446188583270732e-11,task1_nodes.csv,confirmed_local_csv,reproduce_optimizer
+C006,3p nodal fit small L2 error,5.214946586464511e-11,task1_nodes.csv,confirmed_local_csv,reproduce_optimizer
+C007,3s nodal fit small L2 error,1.76667767096741e-08,task1_nodes.csv,confirmed_local_csv,reproduce_optimizer
+C008,Coalescing exponentials imply N_basis not equal N_ident,"large Gram condition; derivative-like directions",task1_nodes.csv,confirmed_as_diagnostic,compute_svd_sensitivity
+C009,He one-scale variational energy,-2.84765625 Ha,analytic,confirmed_analytic,none
+C010,He NR benchmark,-2.90372437703412 Ha,preprint/appendix + literature,needs_precise_citation,page_or_table_citation
+C011,He s-only N=14 energy,-2.878987150965518 Ha,helium_s_ci_convergence.csv,confirmed_local_csv,reproduce_from_script
+C012,He J=0 benchmark,-2.879028766 Ha,partial_wave_boundary_table.csv + literature,needs_precise_citation,page_or_table_citation
+C013,He s-only to J=0 residual,4.1615034482e-05 Ha,derived from C011 C012,confirmed_arithmetic,none
+C014,He J=0 to NR residual,0.02469561103412 Ha,derived from C010 C012,confirmed_arithmetic_after_benchmark_citation,verify_reference_digits
+C015,He L=3 energy error,0.0004032930341195673 Ha,partial_wave_boundary_table.csv,confirmed_local_csv,verify_literature_source
+C016,He L=12 energy error,1.149503411923547e-05 Ha,partial_wave_boundary_table.csv,confirmed_local_csv,verify_literature_source
+C017,He contact reference,0.106345371 a0^-3,appendix/partial wave implied,needs_precise_citation,find_primary_source
+C018,He L=3 contact relative error,10.169198619844023 percent,partial_wave_boundary_table.csv,confirmed_local_csv_after_ref,verify_contact_reference
+C019,He L=12 contact relative error,3.1028224068163836 percent,partial_wave_boundary_table.csv,confirmed_local_csv_after_ref,verify_contact_reference
+C020,Energy converges faster than contact density,"energy ~ (L+1/2)^-4; contact ~ (L+1/2)^-2",partial_wave_boundary_table.csv + Schwartz,plausible_needs_source_audit,fit_and_cite
+C021,Li HF benchmark,-7.432726930729758 Ha,appendix + Hatano Yamamoto 2025,needs_source_audit,verify_DOI_table
+C022,Li NR benchmark,-7.47806032310 Ha,appendix + Yan Drake 1995,needs_source_audit,verify_DOI_table
+C023,Li HF-to-NR correlation residual,0.045333392370242365 Ha,derived from C021 C022,confirmed_arithmetic_after_source_audit,none
+C024,Li radial SCF N=10 gap,0.13793072975776255 mHa,appendix table,confirmed_local_text,reproduce_from_script
+C025,Li negative signed gaps at N>=12,"-0.016 to -0.019 mHa",appendix table,confirmed_local_text,treat_as_conditioning_warning
+C026,Be HF benchmark,-14.5730231683164 Ha,appendix + Hatano Yamamoto 2025,needs_source_audit,verify_DOI_table
+C027,Be NR benchmark,-14.6673564949 Ha,appendix + Puchalski et al 2013,needs_source_audit,verify_DOI_table
+C028,Be HF-to-NR correlation residual,0.09433332658359994 Ha,derived from C026 C027,confirmed_arithmetic_after_source_audit,none
+C029,Be radial SCF N=14 gap,0.004168316399599803 mHa,appendix table,confirmed_local_text,reproduce_from_script
+C030,A/B/C_R publication-grade optimized results exist,no,dialog/preprint,confirmed_absent,implement_and_run
+C031,J_mode low-rank compression is proven,no,dialog/preprint,confirmed_not_yet,run_A_B_C_R_sequence
+C032,N_ident measured by SVD for final observables,no,dialog/preprint,confirmed_not_yet,compute_sensitivity_svd
+C033,Backflow is ready for production,no,dialog line 9178,confirmed_not_ready,exclude_from_main_test
+C034,VMC M0 must use NullJastrow,"b=0 in Pade is not null",dialog lines 8608-8628,confirmed_code_requirement,implement_test
+C035,Slater determinant derivatives must use inverse Slater matrix,"not fixed orbital assignment",dialog lines 8630-8660,confirmed_code_requirement,implement_test
+C036,Local energy clipping invalidates production estimate,"no clipping",dialog lines 7650-7665,confirmed_code_requirement,remove_clipping
+C037,Naive SEM is insufficient for VMC,"need blocking/autocorrelation/multichain",dialog lines 7667-7679,confirmed_code_requirement,implement_stats

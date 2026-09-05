@@ -1,0 +1,13 @@
+{
+  "module": "r3_validators",
+  "verdict": "REQUEST_CHANGES",
+  "comments": [
+    {
+      "file": "src/researcher_core/r3_validators.py",
+      "line": 461,
+      "problem": "[minor] NumericValidator использует сырое truthiness для unit/measured_property (строки 454-458) и прямое сравнение в _RATIO_PROPERTIES без нормализации через _clean_text (в отличие от SourceAdmissionValidator, где тот же класс бага для title/locator уже исправлен). Поэтому: whitespace-only unit='   ' проходит как настоящая единица (PASS вместо numeric:no_unit), а measured_property=' efficiency ' с отрицательным Decimal('-1') не попадает в _RATIO_PROPERTIES и отрицательное ratio проходит admission без numeric:negative_ratio.",
+      "suggestion": "Нормализовать unit и measured_property через _clean_text (и _collapsed_text для membership-проверок) перед проверками пустоты и перед включением в _RATIO_PROPERTIES; добавить тесты: unit='   ' -> numeric:no_unit, measured_property=' efficiency ' + значение -1 -> numeric:negative_ratio.",
+      "falsification": "Запустить `NumericValidator().evaluate(SimpleNamespace(value=Decimal('-1'), unit='%', measured_property=' efficiency ', provenance_evidence_id='EVD_01J7K6Y5T4D3R2A1B0C9E8F7G6'))`: текущий код возвращает ValidationOutcome(result=PASS) без numeric:negative_ratio. Если после нормализации этот вызов вернёт FAIL/WARN с numeric:negative_ratio (или ws-unit вернёт FAIL с numeric:no_unit) — замечание опровергнуто."
+    }
+  ]
+}

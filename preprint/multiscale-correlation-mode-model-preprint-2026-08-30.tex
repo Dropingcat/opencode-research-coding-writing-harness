@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.4cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\Ha}{\,\mathrm{Ha}}
+\newcommand{\mHa}{\,\mathrm{mHa}}
+\newcommand{\ao}{a_0}
+\title{A Multiscale Correlation--Mode Model of Atomic Electronic Structure as a Probe of Effective Structural Depth}
+\author{[add author name and affiliation before upload]}
+\date{Preprint draft for ResearchGate, 30 August 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This preprint formulates a finite-dimensional multiscale representation of atomic electronic structure. The goal is not to replace the standard quantum-mechanical description, but to use the representation as a probe of the minimum number of identifiable latent directions required to reproduce a chosen set of observables. The electronic state is represented by nested spatial modes, explicit inter-electronic coordinates $r_{ij}$, and low-rank couplings between internal radial modes. Hydrogen tests show that exponential modes naturally represent one-electron radial structure: circular states with $l=n-1$ belong exactly to the selected function class, while nodal states are accurately approximated by short combinations of nearby exponential scales. Helium calculations separate radial and angular convergence: an essentially saturated $s$-sector remains about $2.47\times10^{-2}\Ha$ above the nonrelativistic limit, whereas local electron-coalescence observables converge much more slowly than the total energy. Lithium and beryllium tests show rapid saturation of the one-particle radial sector near the Hartree--Fock limit while leaving substantially larger correlation residuals. These results motivate explicit pair coordinates and a low-rank mode-correlation layer. The central open test is whether ranks $R=1$--$3$ can reproduce the effect of much larger orbital, CI, or partial-wave spaces for several independent observables.
+\end{abstract}
+
+\section{Problem statement}
+Conventional electronic-structure calculations increase accuracy by enlarging one-particle bases, the maximum angular momentum, the number of configurations, or the explicitly correlated function space. The number of mathematical functions, however, is not the same as the number of physically distinguishable directions required by the data. The inverse question addressed here is therefore: what is the smallest model whose predicted observables agree with a reference vector within a prescribed tolerance?
+
+Let the reference data be
+\begin{equation}
+\mathbf D=\{D_1,D_2,\ldots,D_N\}.
+\end{equation}
+The target is a model $\mathcal M$ for which
+\begin{equation}
+\mathbf D_{\mathcal M}\simeq \mathbf D_{\rm ref}
+\end{equation}
+within the chosen tolerance. Three counts must be kept separate: $N_{\rm basis}$, the number of functions in the representation; $N_{\rm par}$, the number of adjustable parameters; and
+\begin{equation}
+\boxed{N_{\rm ident}(\tau)=\#\{s_i>\tau\}},
+\end{equation}
+the number of directions distinguishable from the selected observables. The working hypothesis is that the effective correlation rank of small atoms can be much lower than the size of a conventional orbital or configuration expansion needed to reach the same numerical accuracy.
+
+\section{Static multiscale representation and dynamic extension}
+The numerical evidence in this preprint concerns the static sector. A dynamic response formulation is included only to clarify how the same latent-mode idea could be tested spectroscopically. An effective field is expanded as
+\begin{equation}
+\Phi(\mathbf r,t)=\sum_\alpha q_\alpha(t)\phi_\alpha(\mathbf r),
+\end{equation}
+with amplitudes governed, in a linear response approximation, by
+\begin{equation}
+M\ddot{\mathbf q}+\Gamma\dot{\mathbf q}+K\mathbf q=B\mathbf f(t).
+\end{equation}
+In the frequency domain,
+\begin{equation}
+\mathbf q(\omega)=\left[K-\omega^2M-i\omega\Gamma\right]^{-1}B\mathbf f(\omega),
+\end{equation}
+and the measured response $\mathbf D=C\mathbf q$ defines
+\begin{equation}
+\boxed{\chi_{\rm eff}(\omega)=C\left[K-\omega^2M-i\omega\Gamma\right]^{-1}B.}
+\end{equation}
+For two coupled coordinates,
+\begin{equation}
+K=\begin{pmatrix}\Omega_1^2&g\\ g&\Omega_2^2\end{pmatrix},
+\end{equation}
+the observed normal-mode frequencies are
+\begin{equation}
+\omega_\pm^2=\frac{\Omega_1^2+\Omega_2^2}{2}\pm
+\sqrt{\left(\frac{\Omega_1^2-\Omega_2^2}{2}\right)^2+g^2}.
+\end{equation}
+Thus measured resonances are modes of the coupled system and need not label independent microscopic objects.
+
+If modes are split into resolved and hidden sectors, $\mathbf q=(\mathbf q_s,\mathbf q_f)$, the dynamic operator may be written as
+\begin{equation}
+\mathcal K(\omega)=\begin{pmatrix}A(\omega)&G\\G^\dagger&F(\omega)\end{pmatrix}.
+\end{equation}
+Eliminating $\mathbf q_f$ gives
+\begin{equation}
+A_{\rm eff}(\omega)=A(\omega)-\Sigma(\omega),\qquad
+\boxed{\Sigma(\omega)=GF^{-1}(\omega)G^\dagger.}
+\end{equation}
+At low frequency this self-energy may only renormalize the shallow model; near the hidden sector's intrinsic scale it becomes frequency-dependent and the reduced model fails.
+
+\section{Exponential radial modes}
+The basic radial primitive is
+\begin{equation}
+\phi_{lm}(\mathbf r)=N_l r^l e^{-\zeta r}Y_l^m(\Omega),\qquad \zeta=\frac{1}{b}.
+\end{equation}
+Hydrogen provides an analytic check because
+\begin{equation}
+R_{nl}(r)\propto r^l L_{n-l-1}^{2l+1}\!\left(\frac{2r}{n\ao}\right)e^{-r/(n\ao)}.
+\end{equation}
+For circular states, $l=n-1$, the Laguerre polynomial is constant:
+\begin{equation}
+\boxed{R_{n,n-1}(r)\propto r^{n-1}e^{-r/(n\ao)}.}
+\end{equation}
+States with radial nodes are represented by
+\begin{equation}
+R_l(r)=r^l\sum_{k=1}^{M}c_k e^{-\zeta_k r}.
+\end{equation}
+When two exponents are close,
+\begin{equation}
+e^{-(\zeta+\delta)r}-e^{-(\zeta-\delta)r}
+=-2\delta r e^{-\zeta r}+O(\delta^3),
+\end{equation}
+so several basis functions may represent one scale and its deformation directions rather than several independent physical modes.
+
+\section{One-electron validation}
+A geometric set of exponential functions reproduces the low-lying hydrogen spectrum with errors from about $10^{-8}$ to $10^{-6}\Ha$ for the lowest states. The error grows for high and diffuse states when the scale range and grid density are fixed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+State & $E_{\rm exact}$ (Ha) & $E_{\rm calc}$ (Ha) & $|\Delta E|$ (Ha)\\
+\midrule
+$1s$ & -0.5000000000 & -0.4999999532 & $4.68\times10^{-8}$\\
+$2s$ & -0.1250000000 & -0.1249998700 & $1.30\times10^{-7}$\\
+$3s$ & -0.0555555556 & -0.0555546496 & $9.06\times10^{-7}$\\
+$2p$ & -0.1250000000 & -0.1249981200 & $1.88\times10^{-6}$\\
+$6d$ & -0.0138888889 & -0.0137458889 & $1.43\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Helium: radial and correlation complexity}
+For helium, the single-scale product
+\begin{equation}
+\Psi_\zeta=e^{-\zeta(r_1+r_2)}
+\end{equation}
+has energy
+\begin{equation}
+E(\zeta)=\zeta^2-4\zeta+\frac{5}{8}\zeta
+=\zeta^2-\frac{27}{8}\zeta.
+\end{equation}
+The minimum is
+\begin{equation}
+\zeta_{\rm opt}=\frac{27}{16}=1.6875,\qquad
+E_{\rm 1scale}=-\frac{729}{256}=-2.84765625\Ha.
+\end{equation}
+The high-accuracy nonrelativistic value used here is
+\begin{equation}
+E_{\rm NR}^{\rm He}=-2.90372437703412\Ha.
+\end{equation}
+Expanding only the radial $s$-sector gives
+\begin{equation}
+E_{s\text{-only}}\simeq -2.878987151\Ha,
+\end{equation}
+close to the saturated $J=0$ benchmark
+\begin{equation}
+E_{J=0}=-2.879028766\Ha,
+\end{equation}
+but the full angular/correlation residual remains
+\begin{equation}
+E_{J=0}-E_{\rm NR}^{\rm He}\simeq 0.024695611\Ha=24.696\mHa.
+\end{equation}
+
+Published partial-wave values show that the $p$, $d$, and $f$ channels recover most of the energy residual, while the contact density converges much more slowly.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$L_{\max}$ & $E_L$ (Ha) & energy error (mHa) & $D_{ee}$ rel. error\\
+\midrule
+0 & -2.879028766 & 24.696 & 46.47\%\\
+1 & -2.900516246 & 3.208 & 20.79\%\\
+2 & -2.902766852 & 0.958 & 13.64\%\\
+3 & -2.903321084 & 0.403 & 10.17\%\\
+12& -2.903712882 & 0.0115& 3.10\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The energy increments follow
+\begin{equation}
+\Delta E_L\sim \frac{A_E}{(L+1/2)^4}+\frac{B_E}{(L+1/2)^5}+\cdots,
+\end{equation}
+whereas the contact observable follows the slower law
+\begin{equation}
+\Delta D_L\sim \frac{A_\delta}{(L+1/2)^2}+\cdots,
+\qquad D_{ee}=\langle\delta(\mathbf r_1-\mathbf r_2)\rangle.
+\end{equation}
+
+\section{Explicit inter-electronic coordinates}
+The slow partial-wave convergence near electron-electron coalescence motivates the explicit coordinate
+\begin{equation}
+r_{12}=|\mathbf r_1-\mathbf r_2|.
+\end{equation}
+For opposite-spin electrons, Kato's cusp condition gives
+\begin{equation}
+\left.\frac{\partial\ln\Psi}{\partial r_{12}}\right|_{r_{12}=0}=\frac{1}{2}.
+\end{equation}
+A spin-resolved Pad\'e Jastrow factor may be written as
+\begin{equation}
+J_2=\sum_{i<j}u_{\sigma_i\sigma_j}(r_{ij}),\qquad
+u_{\sigma\sigma'}(r)=\frac{a_{\sigma\sigma'}r}{1+b_{\sigma\sigma'}r},
+\end{equation}
+with
+\begin{equation}
+a_{\uparrow\downarrow}=\frac12,\qquad a_{\uparrow\uparrow}=\frac14.
+\end{equation}
+
+\section{Low-rank mode correlation}
+The stronger hypothesis is that the observed correlation response has small effective rank. Let internal radial probes be $f_\alpha(r)$. A low-rank mode-correlation layer is
+\begin{equation}
+\boxed{J_{\rm mode}=\sum_{i<j}\sum_{p=1}^{R}\lambda_p h_p(r_i)h_p(r_j)g_p(r_{ij}),}
+\end{equation}
+where
+\begin{equation}
+h_p(r)=\sum_\alpha v_{p\alpha}f_\alpha(r).
+\end{equation}
+Equivalently,
+\begin{equation}
+C_{\alpha\beta}=\sum_{p=1}^{R}\lambda_p v_{p\alpha}v_{p\beta},\qquad R\ll M.
+\end{equation}
+To avoid re-fitting the electron-electron cusp already imposed by $J_2$, choose a cusp-neutral kernel such as
+\begin{equation}
+g_p(r_{ij})=r_{ij}^2e^{-\gamma_p r_{ij}},\qquad g_p'(0)=0.
+\end{equation}
+
+\section{Lithium and beryllium}
+For Li and Be, enlarged radial SCF spaces approach the Hartree--Fock benchmarks while leaving much larger correlation residuals:
+\begin{align}
+E_{\rm HF}^{\rm Li}&=-7.432726930729758\Ha,&
+E_{\rm NR}^{\rm Li}&=-7.47806032310\Ha,\\
+\Delta E_{\rm corr}^{\rm Li}&=0.045333392370242365\Ha=45.333392370242365\mHa,\\
+E_{\rm HF}^{\rm Be}&=-14.5730231683164\Ha,&
+E_{\rm NR}^{\rm Be}&=-14.6673564949\Ha,\\
+\Delta E_{\rm corr}^{\rm Be}&=0.09433332658359994\Ha=94.33332658359994\mHa.
+\end{align}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+System & radial / HF-sector residual & correlation residual\\
+\midrule
+He & $\sim0.042\mHa$ to saturated $J=0$ & $\sim24.70\mHa$\\
+Li & $\sim0.138\mHa$ at $N=10$; larger $N$ conditioned & $45.333\mHa$\\
+Be & $0.00417\mHa$ at $N=14$ & $94.333\mHa$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For Li, small negative signed gaps at larger $N$ are treated as numerical-conditioning warnings, not as proof of microhartree variational accuracy.
+
+\section{Identifiability and tests}
+A model should be judged by a vector of observables,
+\begin{equation}
+\mathbf O=\{E,\operatorname{Var}(E_L),\rho(r),P_{\uparrow\downarrow}(r),P_{\uparrow\uparrow}(r),\langle\delta(r_{ij})\rangle,\alpha,f_n,\ldots\}.
+\end{equation}
+The local energy is
+\begin{equation}
+E_L(\mathbf R)=\frac{H\Psi(\mathbf R)}{\Psi(\mathbf R)},\qquad
+\operatorname{Var}(E_L)=0
+\end{equation}
+for an exact eigenstate. With residual $\mathbf r_k=\mathbf D_{\rm ref}-\mathbf D(\mathcal M_k)$,
+\begin{equation}
+R_k=\sqrt{\mathbf r_k^T C_D^{-1}\mathbf r_k}.
+\end{equation}
+For sensitivity matrix
+\begin{equation}
+J_{ij}=\frac{\partial D_i}{\partial\theta_j},\qquad
+\widetilde J=C_D^{-1/2}J=U\Sigma V^T,
+\end{equation}
+the identifiable rank is again $N_{\rm ident}(\tau)=\#\{s_i>\tau\}$.
+
+The proposed validation sequence is
+\begin{equation}
+A\rightarrow B\rightarrow C_1\rightarrow C_2\rightarrow C_3\rightarrow C_4
+\end{equation}
+for He, Li, and Be, with
+\begin{equation}
+\Psi_A=\mathcal D[\phi_a^{\rm multi}],\qquad
+\Psi_B=\Psi_Ae^{J_2},\qquad
+\Psi_C=\Psi_Ae^{J_2+J_{\rm mode}}.
+\end{equation}
+For each transition,
+\begin{equation}
+\Delta E_{\rm new}=E_k-E_{k+1}^{\rm frozen},\qquad
+\Delta E_{\rm relax}=E_{k+1}^{\rm frozen}-E_{k+1}^{\rm relaxed}.
+\end{equation}
+A strong positive result requires $N_{\rm ident}^{\rm model}\ll N_{\rm ident}^{\rm conventional}$ for several observables, not only for energy.
+
+\section{Conclusion}
+The present calculations support a restricted, testable conclusion. Multiscale exponential functions compactly represent one-electron radial structure, including nodal states. In many-electron atoms, radial saturation alone does not remove the main correlation residual. Helium demonstrates that global energy and local electron coalescence resolve different structural depths: a space nearly saturated for energy can still be inadequate for the contact density. Lithium and beryllium show the same separation between the radial Hartree--Fock sector and the correlation residual. The decisive next experiment is the optimized $A/B/C_R$ sequence for He, Li, and Be with several observables.
+
+\begin{thebibliography}{9}
+\bibitem{Kato1957} T. Kato, ``On the eigenfunctions of many-particle systems in quantum mechanics,'' \emph{Communications on Pure and Applied Mathematics} \textbf{10}, 151--177 (1957). \url{https://doi.org/10.1002/cpa.3160100201}
+\bibitem{Schwartz1962a} C. Schwartz, ``Importance of angular correlations between atomic electrons,'' \emph{Physical Review} \textbf{126}, 1015 (1962). \url{https://doi.org/10.1103/PhysRev.126.1015}
+\bibitem{Schwartz1962b} C. Schwartz, ``Ground state of the helium atom,'' \emph{Physical Review} \textbf{128}, 1146 (1962). \url{https://doi.org/10.1103/PhysRev.128.1146}
+\bibitem{Sims2002} J. S. Sims and S. A. Hagstrom, ``High precision Hy-CI variational calculations for the ground state of neutral helium and helium-like ions,'' \emph{International Journal of Quantum Chemistry} \textbf{90} (2002).
+\bibitem{Yan1995} Z.-C. Yan and G. W. F. Drake, ``Eigenvalues and expectation values for lithium states,'' \emph{Physical Review A} \textbf{52}, 3711--3717 (1995). \url{https://doi.org/10.1103/PhysRevA.52.3711}
+\bibitem{King1999} F. W. King, ``High-precision calculations for the lithium atom,'' \emph{Advances in Atomic, Molecular, and Optical Physics} \textbf{40}, 57--112 (1999). \url{https://doi.org/10.1016/S1049-250X(08)60111-1}
+\bibitem{Hatano2025} Y. Hatano and S. Yamamoto, ``Accuracy of Hartree--Fock energies and physical properties calculated using Lambda functions for helium, lithium, and beryllium atoms,'' \emph{Journal of Computer Chemistry, Japan - International Edition} \textbf{11}, article 2024-0032 (2025). \url{https://doi.org/10.2477/jccjie.2024-0032}
+\bibitem{Puchalski2013} M. Puchalski, K. Pachucki, and J. Komasa, ``Testing quantum electrodynamics in the lowest singlet states of beryllium atom,'' \emph{Physical Review A} \textbf{87}, 030502(R) (2013). \url{https://doi.org/10.1103/PhysRevA.87.030502}
+\bibitem{Puchalski2016} M. Puchalski et al., ``Theoretical determination of the polarizability dispersion and the refractive index of helium,'' \emph{Physical Review A} \textbf{93}, 032515 (2016). \url{https://doi.org/10.1103/PhysRevA.93.032515}
+\end{thebibliography}
+\end{document}

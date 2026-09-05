@@ -1,0 +1,25 @@
+{
+  "module": "r3_validators",
+  "result": "PASS",
+  "passed":130,
+  "failed":0,
+  "coverage":94,
+  "tests": [
+    {
+      "name": "focused_r3_suite",
+      "status": "PASS",
+      "details": "$env:PYTHONPATH='src'; python -m unittest tests.test_r3_validators -v -> Ran 130 tests in 0.004s; OK"
+    },
+    {
+      "name": "full_repo_suite",
+      "status": "PASS",
+      "details": "$env:PYTHONPATH='src'; python -m unittest discover -s tests -v -> Ran 360 tests in 0.829s; OK"
+    },
+    {
+      "name": "coverage_r3_module",
+      "status": "PASS",
+      "details": "$env:PYTHONPATH='src'; python -m coverage run --source src/researcher_core -m unittest tests.test_r3_validators; if ($?) { python -m coverage report -m src/researcher_core/r3_validators.py } -> 94% coverage (555 stmts, 35 miss)"
+    }
+  ],
+  "problems": []
+}

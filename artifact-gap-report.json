@@ -1,0 +1,698 @@
+{
+  "schema_version": "researcher-artifact-check/0.1",
+  "artifact_path": "E:\\барахло\\Documents\\Default Project\\malina_research_service_fixture.yaml",
+  "target_schema_version": "research-service-artifact/0.2",
+  "counts": {
+    "high": 36,
+    "medium": 62
+  },
+  "total": 98,
+  "findings": [
+    {
+      "line": 1,
+      "severity": "high",
+      "kind": "schema_version_gap",
+      "message": "artifact must target research-service-artifact/0.2",
+      "excerpt": "research-service-fixture/0.1"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: artifact_id",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: artifact_manifest",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: document_registry",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: policy",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: report_spans",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "missing_top_level_key",
+      "message": "missing top-level key: source_versions",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "claims_not_mapping",
+      "message": "claims must be a mapping (found list, legacy fixture)",
+      "excerpt": ""
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_PLANT_001' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_PLANT_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_PRUNE_001' must not contain authoritative link key: depends_on",
+      "excerpt": "depends_on"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_PRUNE_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_NUTR_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WATER_001' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WATER_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_CULT_001' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_POOR_001' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_POOR_002' must not contain authoritative link key: derived_from",
+      "excerpt": "derived_from"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_POOR_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_POOR_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_POOR_004' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_HUMATE_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_002' must not contain authoritative link key: derived_from",
+      "excerpt": "derived_from"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_004' must not contain authoritative link key: derived_from",
+      "excerpt": "derived_from"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_004' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_WOOD_005' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_CHIT_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_CHIT_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_PRUNE_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_EMERG_001' must not contain authoritative link key: conflicts",
+      "excerpt": "conflicts"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_EMERG_001' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_EMERG_002' must not contain authoritative link key: depends_on",
+      "excerpt": "depends_on"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_EMERG_002' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    },
+    {
+      "line": 0,
+      "severity": "high",
+      "kind": "forbidden_claim_link",
+      "message": "claim 'C_EMERG_003' must not contain authoritative link key: gaps",
+      "excerpt": "gaps"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_type",
+      "message": "claim_type must split into claim_kind and origin_type",
+      "excerpt": "claim_type"
+    },
+    {
+      "line": 0,
+      "severity": "medium",
+      "kind": "legacy_claim_status",
+      "message": "status must split into states.* axes",
+      "excerpt": "status"
+    }
+  ]
+}

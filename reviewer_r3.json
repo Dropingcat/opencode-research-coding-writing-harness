@@ -1,0 +1,20 @@
+{
+  "module": "r3_validators",
+  "verdict": "APPROVE",
+  "comments": [
+    {
+      "file": "src/researcher_core/r3_validators.py",
+      "line": 106,
+      "problem": "Both second-review majors are closed. (1) PRODUCED now has an endpoint policy at line 106 (source {EVD,CLM,QTY,SRC,ASM,DRV} -> target {CLM,REC,ASM,QTY,EVD}); the earlier contradiction 'relation allowed but no pairing map' is gone because every one of the 23 _ALLOWED_EDGE_RELATIONS entries now has an entry in _RELATION_ENDPOINTS, so the `endpoints is None` -> edge:unvalidated_endpoints branch (line 552) is dead for the current vocabulary. Tests confirm CLM->REC passes and QTY->SRC fails with edge:unsupported_endpoints (test lines 630-641). (2) ConflictBuilder (line 729) and StructuralRiskAnalyzer (line 784) now read 'relations' alongside 'edges'/'graph_edges' via _snapshot_items, closing the container-key asymmetry: cycles, polarity conflicts and fan_out/weak_bridge counts are all computed from the same edge set regardless of which key carries it. (3) The whitespace-normalization minor from the final review is fixed (lines 457-458) with regression tests (lines 542-561). Full suite: 129 tests pass (PYTHONPATH=src python -m unittest tests.test_r3_validators).",
+      "suggestion": "No change. Recorded as evidence of a clean APPROVE.",
+      "falsification": "This comment is invalid if `PYTHONPATH=src python -m unittest tests.test_r3_validators` fails; or if any PRODUCED edge with both endpoints yields edge:unvalidated_endpoints (the removed hole); or if ConflictBuilder/StructuralRiskAnalyzer return empty results (no conflict / fan_out=0) for a snapshot whose edges live only under the 'relations' key; or if any relation in _ALLOWED_EDGE_RELATIONS is missing from _RELATION_ENDPOINTS."
+    },
+    {
+      "file": "tests/test_r3_validators.py",
+      "line": 811,
+      "problem": "[minor] StructuralRiskAnalyzer gained the 'relations' key lookup (r3_validators.py line 784), but unlike GraphCycleValidator (regression test at test line 710) and ConflictBuilder (regression test at test line 781), the analyzer has no dedicated test passing a relations-only snapshot. The fan_out / weak_bridge / status-counting path under the 'relations' key is therefore exercised only implicitly by the shared code path, not by an explicit regression.",
+      "suggestion": "Add a test mirroring test_conflict_builder_polarity_conflict_under_relations_key: pass SimpleNamespace(relations=(weak SUPPORTS edge, ...)) to StructuralRiskAnalyzer().evaluate and assert fan_out/weak_bridge_count are non-zero and result is WARN/FAIL.",
+      "falsification": "This comment is invalid if tests/test_r3_validators.py already contains a test that passes a 'relations'-keyed snapshot to StructuralRiskAnalyzer and asserts non-trivial fan_out/weak_bridge counts (it does not in the current revision)."
+    }
+  ]
+}

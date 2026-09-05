@@ -1,0 +1,70 @@
+schema_version: "research-service-artifact/0.2"
+artifact_type: "MINIMAL_FIXTURE"
+artifact_id: "SNP_01J7K6Y5T4D3R2A1B0C9E8F7G6"
+fixture_id: "malina-target-skeleton"
+
+artifact_manifest:
+  artifact_id: "SNP_01J7K6Y5T4D3R2A1B0C9E8F7G6"
+  run_id: "RUN_01J7K6Y5T4D3R2A1B0C9E8F7G6"
+  title: "Обзор: Выращивание малины в средней полосе — агротехника в течение сезона"
+  created_at: "2026-08-29T00:00:00Z"
+  artifact_kind: "research_snapshot"
+
+policy:
+  policy_id: "research_policy.yaml"
+  policy_version: "0.0.1"
+  validation_basis: "internal_report_only"
+
+source_versions:
+  raw_fixture: "malina_research_service_fixture.yaml"
+  target_spec: "13-service-artifact-specification.md"
+
+document_registry: {}
+
+source_registry: {}
+
+report_spans: {}
+
+evidence_spans: {}
+
+claims:
+  CLM_01J7K6Y5T4D3R2A1B0C9E8F7G6:
+    text: "Example normalized claim shell for the Malina artifact migration."
+    claim_kind: "qualitative"
+    origin_type: "source_report"
+    created_by:
+      actor_type: "migration_skeleton"
+      actor_id: "researcher_core.artifact"
+    created_at: "2026-08-29T00:00:00Z"
+    states:
+      verifiability: "VERIFIABLE"
+      admission: "ADMITTED"
+      evidence_state: "UNASSESSED"
+      derivation_state: "NOT_DERIVED"
+      extrapolation_state: "NO_EXTRAPOLATION"
+      conflict_state: "NO_DIRECT_CONFLICT"
+      gap_state: "NO_OPEN_GAPS"
+      writer_eligibility: "QUALIFIED"
+      review_state: "AUTOMATED_ONLY"
+    validation_summary:
+      latest_event_refs: []
+      blocking_gap_refs: []
+      reason_codes: []
+
+quantities: {}
+
+graph_edges: []
+
+gaps: {}
+
+writer_context:
+  allowed_claims: []
+  qualified_claims:
+    - "CLM_01J7K6Y5T4D3R2A1B0C9E8F7G6"
+  forbidden_claims: []
+  blocked_recommendations: []
+  citation_map: {}
+
+service_summary:
+  status: "MINIMAL_FIXTURE"
+  notes: []
