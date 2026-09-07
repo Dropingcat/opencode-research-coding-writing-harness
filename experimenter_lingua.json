@@ -1,0 +1,100 @@
+{
+  "module": "linguistic_layer",
+  "metric": "figures_chreia_connectors_emphasis_recall",
+  "baseline": 8,
+  "best_result": 15,
+  "baseline_detail": {
+    "pipeline": "philologcal_layer.analyze (детерминированный слой, без LLM)",
+    "paragraphs": 10,
+    "figures_total": 3,
+    "figures_by_type": {"gradation_enumeration": 2, "repetition": 1},
+    "chreia_total": 2,
+    "chreia_by_part": {"evidence": 2},
+    "connectors": 2,
+    "emphasis": 1,
+    "emphasis_by_type": {"repetition": 1},
+    "artifacts_total": 8,
+    "zero_artifact_paragraphs": 4,
+    "zero_artifact_ids": ["batch_01", "batch_04", "batch_05", "batch_09"]
+  },
+  "best_result_detail": {
+    "pipeline": "unified_extract (дет + LLM gemma + span-QC, merge-дедупликация)",
+    "paragraphs": 10,
+    "figures_total": 3,
+    "figures_by_type": {"gradation_enumeration": 2, "repetition": 1},
+    "chreia_total": 8,
+    "chreia_by_part": {"thesis": 4, "preface": 1, "evidence": 3},
+    "connectors": 2,
+    "emphasis": 2,
+    "emphasis_by_type": {"repetition": 1, "contrast_focus": 1},
+    "artifacts_total": 15,
+    "zero_artifact_paragraphs": 2,
+    "zero_artifact_ids": ["batch_01", "batch_04"],
+    "llm_contribution": {
+      "raw_proposals": 10,
+      "grounded_by_qc": 10,
+      "grounding_rate": 1.0,
+      "rejected_by_qc": 0,
+      "deduped_vs_det": 3,
+      "added_to_merged": 7,
+      "added_by_category": {"figures": 0, "chreia": 6, "connectors": 0, "emphasis": 1}
+    }
+  },
+  "experiments": [
+    {
+      "name": "det_baseline",
+      "config": "philologcal_layer.analyze(text) x10; метрики: figures (по типам), chreia (по частям), connectors, emphasis, абзацы с 0 артефактов",
+      "result": "8 лингво-артефактов: фигуры 3 (gradation_enumeration x2, repetition x1), хрия 2 (evidence x2), связки 2, акценты 1. 4/10 абзацев без единого артефакта (batch_01, 04, 05, 09)",
+      "findings": [
+        "Дет-слой ловит только перечисления, повтор и evidence-маркеры; маркеры жёсткие: 'показано' не матчит 'показал', 'цель данной' не матчит 'с целью'",
+        "Акценты дет-слоя = только fronting_emphasis/repetition; contrast_focus не в словаре",
+        "Связка 'чем' дет-слоем находится (batch_09), но иначе связки скудны: 2 на 10 абзацев"
+      ]
+    },
+    {
+      "name": "llm_philology_isolated",
+      "config": "enrich_language (extract_language_llm -> validate_language_llm span-QC), перехват raw/validated через monkeypatch unified.enrich_language",
+      "result": "LLM предложил 10 элементов: 8 chreia_parts, 1 connector 'чем', 1 emphasis contrast_focus; ФИГУР — 0 на 10 абзацев. QC пропустил 10/10 (0 отброшенных). 3 из 10 — дубли дет-слоя (2 chreia evidence + связка 'чем'). В merged добавлено 7 (6 хрий + 1 акцент)",
+      "findings": [
+        "LLM-фигуры = 0, несмотря на прямое перечисление типов в промпте: весь вклад LLM в фигуры нулевой, фигуры остались на дет-слое",
+        "100% grounding: LLM добросовестно цитирует, QC ничего не отбраковал (rejected=0)",
+        "30% дублей дет-слоя (3/10) — merge-дедупликация удаляет их из итога"
+      ]
+    },
+    {
+      "name": "unified_extract_merged",
+      "config": "unified_extract(text, use_llm=True): дет + LLM + span-QC -> merge (LLM дополняет, не заменяет)",
+      "result": "15 артефактов: фигуры 3 (без изменений), хрия 8 (thesis x4, preface x1, evidence x3), связки 2 (без изменений), акценты 2. 2/10 абзацев с 0 артефактов. Recall-прирост: +87.5% суммарно, хрия +300% (2->8), акценты +100% (1->2), фигуры/связки +0%",
+      "findings": [
+        "LLM добавляет (7 новых), не убирает (merge аддитивен), дублирует редко (3/10, отсекаются)",
+        "Главный выигрыш — хрия: LLM разметил thesis x4, preface x1, evidence x3 против evidence x2 у дет-слоя",
+        "Нулевых абзацев стало 2 вместо 4: LLM спас batch_03 (preface) и batch_05 (thesis+evidence)",
+        "batch_01 ('предположительно соответствующие междендритным областям') и batch_04 (библио-строка патента) остались 0-артефактными; для batch_04 это корректный ноль"
+      ]
+    }
+  ],
+  "examples": {
+    "llm_correct_findings_3": [
+      {"para": "batch_03", "type": "chreia.preface", "text": "С целью определения критической степени деформации прокаткой при различных температурах", "note": "Цель-интродукция; дет-слой пропустил (нет маркера 'с целью')"},
+      {"para": "batch_05", "type": "chreia.evidence", "text": "Анализ литературных данных показал, что недостаточно изучено влияние", "note": "Литобзор-свидетельство; дет-слой пропустил ('показано' vs 'показал')"},
+      {"para": "batch_09", "type": "emphasis.contrast_focus", "text": "быстрее (3*10-6 с-1) , чем на сжатой (2*10-6 с-1)", "note": "Контрастный фокус сравнения; вне словаря акцентов дет-слоя"}
+    ],
+    "llm_missed_3": [
+      {"para": "batch_00", "type": "figures.none", "text": "-ферритообразователей (Mo,V,W и др.)", "note": "Перечисление не извлечено ни одним слоем; LLM дал 0 фигур на все 10 абзацев, дет-regex требует слова >=4 букв"},
+      {"para": "batch_09", "type": "figures.antithesis_missed", "text": "растворение идет быстрее ... чем на сжатой", "note": "Сравнительная конструкция схвачена LLM только как emphasis, фигурой не классифицирована; дет-правило 'не X, а Y' не сработало"},
+      {"para": "batch_01", "type": "any.zero", "text": "Присутствуют большие плоские участки предположительно соответствующие междендритным областям", "note": "Абзац остался 0-артефактным после обоих слоёв (хеджинг 'предположительно' вне scope фигур/связок)"}
+    ],
+    "llm_false_positives_2": [
+      {"para": "batch_08", "type": "chreia.thesis_mislabel", "text": "Сталь не проявляет склонности к МКК после закалки и имеет высокое сопротивление", "note": "Grounded, но по типу это результат/факт, а не тезис; ярлык 'thesis' — мягкий ложный"},
+      {"para": "batch_09", "type": "chreia.thesis_mislabel", "text": "течение 40 минут растворение идет быстрее (3*10-6 с-1) , чем на сжатой (2*10-6 с-1)", "note": "Grounded, но это количественные данные/сравнение, не тезис; +третий кандидат: 'увеличить...' (batch_00) помечен thesis, хотя это рекомендация/цель"}
+    ]
+  },
+  "conclusion": "LLM-лингвослой полезен и не вредит: +87.5% артефактов (8->15), главный вклад — хрия (+300%, 2->8) и акценты (+100%), grounding 100%, дублей дет-слоя 30% (отсекаются), но фигуры и связки LLM не усиливает вовсе (0 фигур, 0 новых связок) — recall вырос в основном за счёт риторической разметки, а не стилистики.",
+  "problems": [
+    "LLM-фигуры = 0 на 10 абзацев при явном перечислении типов в промпте — ветка figures не работает (gemma не выдаёт фигуры)",
+    "Ярлык chreia 'thesis' смещается: на результаты (batch_08, batch_09) и рекомендации (batch_00) — класс-дисбаланс разметки",
+    "Связки: единственное LLM-предложение ('чем') продублировало дет-слой; новых связок 0",
+    "Остаточные нулевые абзацы: batch_01 (хеджинг-абзац) не покрывается ни одним слоем",
+    "Дубли (30% grounded-предложений) — merge-дедупликация справляется, но тратит LLM-токены впустую"
+  ]
+}

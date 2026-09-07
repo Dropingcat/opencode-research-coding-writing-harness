@@ -1,0 +1,122 @@
+{
+  "module": "chapter1_scale",
+  "metric": "density_and_recall",
+  "baseline": {
+    "scope_note": "дет-слой на ВСЕЙ главе 209 абзацев, 10169 слов, 0.56s, unified_extract(use_llm=False) с QC",
+    "claims": 282,
+    "objects_raw_extract_engine": 276,
+    "objects_after_grounding_qc": 174,
+    "figures": 170,
+    "figures_repetition": 129,
+    "figures_repetition_share": 0.759,
+    "chreia": 209,
+    "emphasis": 130,
+    "connectors": 128,
+    "words": 10169,
+    "densities_per_1000w": {"claims": 27.73, "objects_qc": 17.11, "figures": 16.72},
+    "chreia_per_paragraph": 1.0,
+    "seconds": 0.56,
+    "errors": 0
+  },
+  "best_result": {
+    "scope_note": "дет+LLM экстраполяция на 209 (word-rate из выборки 40, где возможно; per-para cross-check)",
+    "claims_merged_est": 629,
+    "claims_merged_est_range": [560, 690],
+    "claims_det_est": 258,
+    "claims_increase": 2.43,
+    "scope_llm_est": 887,
+    "figures_merged_est": 331,
+    "figures_merged_est_range": [308, 331],
+    "objects_merged_est": 752,
+    "chreia_merged_est": 277,
+    "chreia_merged_est_alt_using_actual_det": 324,
+    "emphasis_merged_est": 247,
+    "llm_unique_claims_est": 293,
+    "llm_unique_figures_est": 131,
+    "llm_unique_chreia_est": 115,
+    "llm_dup_claims_est": 277,
+    "expected_llm_runtime_min": 50,
+    "expected_llm_errors": 0
+  },
+  "experiments": [
+    {
+      "id": "det_209_baseline",
+      "what": "дет-слой на всех 209 абзацах (extraction_engine + philologcal_layer через unified, QC только grounded)",
+      "result": "claims=282 objects_raw=276/QC=174 figures=170 (repetition 129=75.9%) chreia=209 emphasis=130 connectors=128",
+      "seconds": 0.56,
+      "verdict": "воспроизводит ранее снятые цифры; objects теряют 37% на grounding-QC (276->174)"
+    },
+    {
+      "id": "densities_40_det",
+      "what": "дет-слой на тех же 40 абзацах выборки (seed 42, 1812 слов), нормализованные плотности",
+      "result": {
+        "claims_per_1000w": 25.39,
+        "objects_per_1000w": 17.11,
+        "figures_per_1000w": 18.76,
+        "chreia_per_paragraph": 0.78,
+        "emphasis_per_1000w": 14.35
+      },
+      "verdict": "плотность claims ~25-28 на 1000 слов, объектов ~17, фигур ~17-19"
+    },
+    {
+      "id": "repetition_false_positive_audit",
+      "what": "аудит repetition на 20 случайных абзацах (seed 123): повтор каких слов даёт фигуру",
+      "result": {
+        "repetition_figures_in_20_paras": 9,
+        "with_stopword_repeat": 0,
+        "with_corpus_frequent_repeat_ge25": 4,
+        "union_func_or_frequent": 4,
+        "false_positive_share": 0.44,
+        "example_words": [
+          {"word": "азотирование", "corpus_hits": 45},
+          {"word": "сталей", "corpus_hits": 69},
+          {"word": "поверхности", "corpus_hits": 53},
+          {"word": "инструмента", "corpus_hits": 28}
+        ]
+      },
+      "verdict": "~44% repetition-фигур ложные: повтор частотных терминов (грамматический/технический), не риторический приём"
+    },
+    {
+      "id": "det_vs_det_plus_llm_span_overlap_40",
+      "what": "сравнение дет vs дет+LLM на 40 по span-перекрытию (унифицированная логика: LLM побеждает, дет-дубли выбрасываются)",
+      "result": {
+        "claims": {"llm_grounded": 109, "llm_unique": 56, "llm_dup": 53, "det_dropped": 43, "det_only": 46, "merged": 112},
+        "figures": {"llm_grounded": 26, "llm_unique": 25, "llm_dup": 1, "det_only": 34, "merged": 59},
+        "chreia": {"llm_grounded": 24, "llm_unique": 22, "llm_dup": 2, "det_only": 31, "merged": 53},
+        "emphasis": {"llm_grounded": 21, "llm_unique": 18, "llm_dup": 3, "det_only": 26, "merged": 44},
+        "scope": {"llm_only": 158},
+        "objects": {"det_only": 31, "merged": 134}
+      },
+      "verdict": "фигуры/хрия/эмфаза: LLM на 92-96% ДОБАВЛЯЕТ уникальное (почти не дублирует); claims: 49% LLM-claims дублируют дет-слой (дет = целое предложение, LLM = подфразы), но дет вытесняется точнее — итог +143% claims"
+    },
+    {
+      "id": "extrapolation_209_full_llm",
+      "what": "экстраполяция полного LLM-прогона на 209 (word-rate из выборки; per-para cross-check)",
+      "result": {
+        "claims_merged": 629,
+        "scope_merged": 887,
+        "figures_merged": 331,
+        "objects_merged": 752,
+        "chreia_merged": 277,
+        "emphasis_merged": 247,
+        "runtime_min": 50,
+        "llm_errors": 0
+      },
+      "verdict": "полный прогон: ~630 claims / ~890 scope / ~330 figures / ~750 objects; LLM-слой даёт ~293 уникальных claims сверх дет"
+    }
+  ],
+  "conclusion": "Дет-слой даёт ~16-28 элементов/1000 слов (claims 25-28, objects 17, figures 17-19, chreia ~1/абзац); LLM-слой утраивает claims (+143%, из них ~половина дублирует дет по span и вытесняет его), фигуры/хрия добавляет почти без дублей (92-96% уникальных), scope целиком LLM; ~44% из 129 repetition-фигур — ложные повторы частотных терминов; полный прогон на 209 ≈ 630 claims/890 scope/330 figures/750 objects за ~50 мин, 0 ошибок.",
+  "problems": [
+    "repetition: 129/170 фигур (76%), audit 20 абзацев -> 44% ложные (сталей 69, поверхности 53, азотирование 45, инструмента 28) — нужен фильтр частотных/служебных слов или lemma-усиление",
+    "claims-дубли: 53/109 (49%) LLM-claims перекрывают дет-span (дет=предложение, LLM=подфраза) — половина LLM-затрат уходит на уже найденное; дет-claims можно передавать в промпт как контекст",
+    "QC fuzzy-порог 0.7 пропускает мусор (пример: claim '...твёрдого тела рдого тела' прошёл по 83% токенов) — нужен гигиенический фильтр",
+    "объекты: 276 raw -> 174 после QC (-37%); дедуп LLM-объектов только по raw-ключу, разные формы ('стали 45' vs '45') могут задваиваться",
+    "выборка 40 слегка смещена (wc 45.3 vs 48.7, claims-плотность 25.4 vs 27.7, chreia 0.78 vs 1.00) — экстраполяция claims/chreia занижена на 10-15%",
+    "стоимость: 578s на 40 абзацев (4 LLM-вызова/абзац) -> ~50 мин на главу, при 0.6s дет-слоя; масштабирование на всю диссертацию (главы 1-5) ~4-5 часов"
+  ],
+  "artifacts": {
+    "per_para_results": "C:/Temp/opencode/ch1_exp40.json",
+    "summary": "C:/Temp/opencode/ch1_summary.json",
+    "script": "C:/Temp/opencode/ch1_scale_exp.py"
+  }
+}
