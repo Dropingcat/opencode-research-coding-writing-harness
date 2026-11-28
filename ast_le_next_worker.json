@@ -1,0 +1,62 @@
+{
+  "module": "AST-LE-next",
+  "code": "audit",
+  "description": "Аудит 4 следующих шагов после внедрения AST-LE: CI gate, DEM leaf->twig, SDPA HISTORY layer, Proof Map SKILL.md",
+  "written_by": "worker",
+  "verified_by_commands": ["cd E:\\барахло\\Documents\\Default Project && python -c \"import json; d=json.load(open('ast_le_worker_deep.json')); print('ok')\""],
+  "steps": [
+    {
+      "id": "STEP1-CI",
+      "title": "Запускать в CI — отслеживать дрейф score",
+      "plan_item": "П1.2",
+      "why": "Без CI прогона baseline застаивается — дрейф score не виден до следующей ручной проверки",
+      "good": "Автоматическое обнаружение ухудшения качества кода: gate breach -> STOP",
+      "bad": "fail-open (exit 0) по умолчанию — breach не блокирует CI, а пишет warning",
+      "effort": "1ч: скрипт leaf_gate.py + CI pipeline step",
+      "score": 0.80,
+      "blocker": 0,
+      "deps": []
+    },
+    {
+      "id": "STEP2-DEM",
+      "title": "DEM (П1.5) — поднять leaf->twig через dendroid.py",
+      "plan_item": "П1.5",
+      "why": "DEM — 4-уровневая ренормализация. Сейчас есть Level-0 (листья). Нужен dendroid.py для подъёма leaf->twig->branch->root",
+      "good": "Один нулевой лист обнуляет ветвь — математически строго",
+      "bad": "4 уровня для 3 модулей (hooks/) избыточны. Риск: 'театр метрик' без actionable findings",
+      "effort": "2ч: scripts/dendroid.py + weights.yaml",
+      "score": 0.60,
+      "blocker": 1,
+      "deps": ["П1.2 (AST-LE baseline)"]
+    },
+    {
+      "id": "STEP3-SDPA",
+      "title": "SDPA (П1.6) — inject'ить baseline как HISTORY слой",
+      "plan_item": "П1.6",
+      "why": "Baseline AST-LE должен inject'иться в промпт агента как HISTORY слой — чтобы агент видел score каждой функции до изменения",
+      "good": "Агент получает контекст: 'функция X имеет score 0.43 — изменения могут его улучшить или ухудшить'",
+      "bad": "Требует изменения plan_check_hook.py (добавить чтение leaves.json + inject). Канал инжекции ограничен 800 символами",
+      "effort": "1ч: модификация plan_check_hook.py + brief.py",
+      "score": 0.65,
+      "blocker": 1,
+      "deps": ["П1.2 (baseline)", "П1.4 (factory MCP канал)"]
+    },
+    {
+      "id": "STEP4-PROOFMAP",
+      "title": "Proof Map (П1.3) — pre-mortem в SKILL.md",
+      "plan_item": "П1.3",
+      "why": "Pre-mortem анализ до кодирования: 3 причины провала + защитные меры. Внедряется как convention",
+      "good": "Без кода, без зависимостей — чистая документация",
+      "bad": "Нет автоматического гейта — агент может 'забыть' выполнить pre-mortem",
+      "effort": "0.5ч: правка SKILL.md",
+      "score": 0.75,
+      "blocker": 0,
+      "deps": []
+    }
+  ],
+  "recommendation": {
+    "order": ["STEP1-CI", "STEP4-PROOFMAP", "STEP3-SDPA", "STEP2-DEM"],
+    "rationale": "CI — немедленно (1ч, 0 deps). Proof Map — сразу после (0.5ч, 0 deps). SDPA — после CI (1ч, зависит от baseline). DEM — последним (2ч, избыточен для 3 модулей)",
+    "total_effort_hours": 4.5
+  }
+}

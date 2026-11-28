@@ -1,0 +1,18 @@
+# scripts/dendroid_weights.yaml
+# Веса осей и адресные waiver'ы для AST Leaf Evaluator
+axis_weights:
+  sig: 0.30
+  wire: 0.25
+  block: 0.45
+
+# Правило: waiver без reason игнорируется. reason обязан указывать контракт/инвариант.
+waivers:
+  - path: "*/hooks/plan_hook.py"
+    allow: ["B3"]
+    reason: "launch_identity/session_of — точка инжекции DOM_PRINCIPAL/DOM_SESSION (T-02, L4)"
+  - path: "*/hooks/plan_hook.py"
+    allow: ["A1", "A3"]
+    reason: "hook CLI boundary: argv/host payload не типизированы хостом; TD-DEV-hook-typing"
+  - path: "*/hooks/plan_check_hook.py"
+    allow: ["B3"]
+    reason: "duty cycle читает идентичность из окружения хоста (L4)"

@@ -1,0 +1,29 @@
+{
+  "module": "AST-LE-impl",
+  "result": "PASS",
+  "passed": 15,
+  "failed": 0,
+  "coverage": 100,
+  "written_by": "tester",
+  "verified_by_commands": [
+    "cd E:\\�арахло\\Documents\\Default Project && python -m pytest tests/test_leaf_evaluator.py -v",
+    "cd E:\\�арахло\\Documents\\Default Project && python scripts/static_leaf_evaluator.py \"E:/opencode_harness_portable/projects/omh-baseline-dom-mcp/qa-log/sandbox/h_plugin_reinstall/hooks/\" \"E:/�арахло/Documents/Default Project/src/researcher_core/harness.py\" --config scripts/dendroid_weights.yaml --json"
+  ],
+  "tests": [
+    {"name": "clean_function", "result": "PASS", "detail": "score >= 0.95, no findings"},
+    {"name": "bare_except", "result": "PASS", "detail": "B3 blocker detected (C2+C4)"},
+    {"name": "broad_silent", "result": "PASS", "detail": "MAJOR blocker (C3+C4)"},
+    {"name": "broad_logged", "result": "PASS", "detail": "not flagged as silent"},
+    {"name": "narrow_except", "result": "PASS", "detail": "not flagged as swallow"},
+    {"name": "waiver_with_reason", "result": "PASS", "detail": "waived record kept, no active finding"},
+    {"name": "waiver_without_reason", "result": "PASS", "detail": "error emitted"},
+    {"name": "env_inline_waiver", "result": "PASS", "detail": "B3 waived, no active finding"},
+    {"name": "any_in_annotations", "result": "PASS", "detail": "A2 detected in type hints only"},
+    {"name": "nested_function_isolated", "result": "PASS", "detail": "no double count of inner function"},
+    {"name": "determinism", "result": "PASS", "detail": "two runs produce identical output"},
+    {"name": "weights_validation", "result": "PASS", "detail": "sum != 1.0 raises ValueError"},
+    {"name": "parse_error", "result": "PASS", "detail": "B3 blocker, score=0.0"},
+    {"name": "module_side_effects", "result": "PASS", "detail": "module-level calls detected"},
+    {"name": "baseline_generated", "result": "PASS", "detail": "10 functions evaluated, avg_score=0.618"}
+  ]
+}
