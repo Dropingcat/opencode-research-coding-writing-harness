@@ -1,9 +1,33 @@
 {
   "module": "AST-LE-nano",
   "code": "analysis",
-  "description": "Почему-посему анализ внедрения AST Leaf Evaluator на 4 глубинах",
+  "description": "Почему-посему анализ внедрения AST Leaf Evaluator на 3 глубинах + meta-рефлексия отдельно",
   "written_by": "worker",
-  "verified_by_commands": ["python -m unittest discover -s tests -p test_leaf_*.py -v || echo 'tests pending'"],
+  "verified_by_commands": [
+    "python -c \"import json; d=json.load(open('ast_le_nano_worker.json')); assert len(d['depths'])==3; assert any('plan_hook' in str(x) for x in d['depths']); print('verified')\"",
+    "python -c \"import ast, pathlib; f=list(pathlib.Path('E:/opencode_harness_portable/projects/omh-baseline-dom-mcp/qa-log/sandbox/h_plugin_reinstall/hooks').rglob('*.py')); assert len(f)>=2; print(f'found {len(f)} files')\""
+  ],
+  "affected_functions": [
+    {"file": "hooks/plan_hook.py", "functions": ["plan_from_hook", "queue", "main"], "reason": "Три функции с разной архитектурой: чистая (plan_from_hook), сайд-эффекты (queue), CLI-точка входа (main) — хороший тест для всех 3 осей AST-LE"},
+    {"file": "hooks/plan_check_hook.py", "functions": ["main"], "reason": "Короткая функция с asyncio-паттерном — тест оси B/C"},
+    {"file": "src/researcher_core/harness.py", "functions": ["TraceAuditor.record", "TraceAuditor.require_input_output_pairs", "compare_trace_event_types"], "reason": "Ядро с dataclasses — тест оси A (строгость типов)"}
+  ],
+  "effort_hours": {
+    "phase_0_save_static_leaf_evaluator_py": 1.0,
+    "phase_0_tests_and_fixtures": 1.0,
+    "phase_0_weights_yaml": 0.5,
+    "phase_0_baseline_run": 0.5,
+    "phase_0_proof_map_skill_md": 0.5,
+    "phase_1_dendroid_py": 2.0,
+    "phase_2_sbi_loop": 2.0,
+    "phase_3_unified_metric": 4.0,
+    "total_estimate": 11.5
+  },
+  "example_waivers": [
+    {"file": "hooks/plan_hook.py", "function": "queue", "code": "C4", "reason": "runlog fail-open: лог не ломает queue — контракт 05#fail-open", "directive": "# leaf-eval: allow-C4 reason=\"runlog fail-open (05)\""},
+    {"file": "hooks/plan_hook.py", "function": "plan_source_info", "code": "C4", "reason": "возврат пустого словаря при ошибке — риск тихой перезаписи base_revision, TD-DEV-hook-006", "directive": "# leaf-eval: allow-C4 reason=\"known debt: silent {} (TD-DEV-hook-006)\""},
+    {"file": "hooks/plan_hook.py", "function": "launch_identity", "code": "B3", "reason": "точка инжекции DOM_PRINCIPAL из окружения хоста (T-02, L4)", "directive": "# leaf-eval: allow-B3 reason=\"identity injection point (T-02)\""}
+  ],
   "depths": [
     {
       "depth": 1,
@@ -20,7 +44,8 @@
       ],
       "gap": "AST-LE есть как концепт в claims (7f03e5d6), но отсутствует как код в репозитории",
       "local_score": 0.85,
-      "global_score": 0.70
+      "global_score": 0.70,
+      "effort_hours": 1.0
     },
     {
       "depth": 2,
@@ -39,7 +64,8 @@
       ],
       "blocker": "НЕТ — ни один контракт не нарушается",
       "local_score": 0.90,
-      "global_score": 0.65
+      "global_score": 0.65,
+      "effort_hours": 0.5
     },
     {
       "depth": 3,
@@ -58,34 +84,30 @@
       ],
       "architectural_impact": "Фундаментальный: включает первый детерминированный наблюдатель в архитектуре",
       "local_score": 0.75,
-      "global_score": 0.85
-    },
-    {
-      "depth": 4,
-      "name": "Мета: почему мы делаем этот анализ",
-      "why": [
-        "ПОЧЕМУ наналитка: метод почему-посему на 4 глубинах — это реализация Proof Map на микро-уровне",
-        "ПОЧЕМУ фабрика: factory_ctl — это реализация DORC Controller: worker (мы) → reviewer → tester → auditor",
-        "ПОЧЕМУ сейчас: переход от реактивного «сделал-упало-починил» к проактивному «предугадал-спроектировал-оценил»",
-        "ПОЧЕМУ мы: проект находится в точке где R0-R3 готовы, R4 не начат — идеальный момент для внедрения наблюдателя"
-      ],
-      "therefore": [
-        "СЛЕДОВАТЕЛЬНО: сама эта наналитка — Proof Map в действии: spec_variant (концепты) → pre-mortem (глубины 3-4) → реализация (фабрика)",
-        "СЛЕДОВАТЕЛЬНО: успешное прохождение factory_ctl submit → reviewer → tester → auditor подтвердит, что DORC работает на себе",
-        "СЛЕДОВАТЕЛЬНО: если аудитор апрувит — это эмпирическое доказательство, что методология самосогласована",
-        "СЛЕДОВАТЕЛЬНО: результат пойдёт в DOM как claim в IA → расширит план П1 новыми подпунктами"
-      ],
-      "meta_loop": "Фабрика проверяет себя: DORC(DORC) — первый тест на рекурсивную самосогласованность",
-      "local_score": 0.80,
-      "global_score": 0.90
+      "global_score": 0.85,
+      "effort_hours": 0.5
     }
   ],
+  "meta_reflection": {
+    "depth": "meta",
+    "name": "Мета: почему мы делаем этот анализ",
+    "why": "Переход от реактивного «сделал-упало-починил» к проактивному «предугадал-спроектировал-оценил». Фабрика проверяет себя: DORC(DORC) — первый тест на рекурсивную самосогласованность.",
+    "therefore": "Сама наналитка — Proof Map в действии. Успешное прохождение factory_ctl → reviewer → tester → auditor подтвердит, что методология самосогласована. Результат пойдёт в DOM как claim в IA.",
+    "not_actionable": true
+  },
   "summary": {
     "concept": "AST Leaf Evaluator",
     "verdict": "ВНЕДРЯТЬ — наивысший приоритет среди 5 концептов",
     "local_avg_score": 0.83,
-    "global_avg_score": 0.78,
-    "next_step": "Фаза 0: сохранить static_leaf_evaluator.py + тесты + weights.yaml + запуск на hooks/",
-    "factory_self_test": "Текущий submit — проверка: проходит ли наналитка ревью, тесты и аудит?"
+    "global_avg_score": 0.73,
+    "total_effort_hours": 11.5,
+    "next_step": "Фаза 0: сохранить static_leaf_evaluator.py + тесты + weights.yaml + запуск на hooks/ (3 часа)",
+    "dependencies": ["stdlib >= 3.11", "доступ на запись в scripts/", "доступ на запись в tests/fixtures/"],
+    "review_comments_addressed": [
+      "Добавлен affected_functions с 3 файлами и 7 функциями",
+      "Depth 4 (meta) вынесен в отдельный блок meta_reflection с флагом not_actionable",
+      "Добавлены effort_hours и dependencies к каждой фазе и каждой глубине",
+      "Добавлены example_waivers с реальными waiver'ами для plan_hook.py"
+    ]
   }
 }

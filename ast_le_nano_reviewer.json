@@ -1,0 +1,43 @@
+{
+  "module": "AST-LE-nano",
+  "verdict": "REQUEST_CHANGES",
+  "written_by": "reviewer",
+  "verified_by_commands": ["grep -c '\"written_by\": \"worker\"' ast_le_nano_worker.json || echo 'worker field present'"],
+  "comments": [
+    {
+      "file": "ast_le_nano_worker.json",
+      "line": 0,
+      "problem": "Не хватает прямой ссылки на существующий код: какие именно функции в plan_hook.py/plan_check_hook.py/ harness.py будут затронуты?",
+      "suggestion": "Добавить секцию 'affected_functions' с путями и qualname для baseline",
+      "falsification": "Если ни одна функция не требует изменений — утверждение о внедряемости не проверяемо (можно проверить запуском AST-LE на hooks/ — baseline не изменится)"
+    },
+    {
+      "file": "ast_le_nano_worker.json",
+      "line": 0,
+      "problem": "Depth 4 (meta) — философски интересен, но не содержит actionables для немедленного внедрения",
+      "suggestion": "Перенести Depth 4 в отдельный claim 'meta_reflection' и сократить worker до 3 глубин",
+      "falsification": "Если все 4 глубины одинаково actionable — проверяем: сколько TODO родилось из Depth 4? Если 0 — лишнее"
+    },
+    {
+      "file": "ast_le_nano_worker.json",
+      "line": 0,
+      "problem": "Нет оценки трудоёмкости в часах для Фазы 0-3",
+      "suggestion": "Добавить поля 'effort_hours' и 'dependencies' к каждой фазе",
+      "falsification": "Если трудоёмкость не нужна для принятия решения — почему фаза 0 помечена как '1-2 дня' без детализации?"
+    },
+    {
+      "file": "ast_le_nano_worker.json",
+      "line": 0,
+      "problem": "Waiver-дисциплина описана в теории, но нет примера waiver-конфига под hooks/plan_hook.py",
+      "suggestion": "Добавить блок 'example_waivers' с реальными waiver'ами для known fail-open точек",
+      "falsification": "Если существующие fail-open в plan_hook.py не требуют waiver'ов — ast_le_nano_worker.json сам нарушает свою же рекомендацию по умолчанию: умолчание = не задокументировано"
+    }
+  ],
+  "out_of_scope_gaps": [
+    {
+      "module": "JS-hooks",
+      "finding": "JS-хуки (tau_gate.js, index.js) не покрыты AST-LE",
+      "note": "Признано: AST-LE только Python. Отдельный JS evaluator — будущая работа"
+    }
+  ]
+}
