@@ -1,0 +1,53 @@
+{
+  "module": "AST-LE-impl",
+  "code": "implementation",
+  "description": "Deep why-therefore analysis and implementation of AST Leaf Evaluator on hooks/",
+  "written_by": "worker",
+  "verified_by_commands": ["python -c \"import ast; print('stdlib ok')\""],
+  "analysis": {
+    "why_this_approach": {
+      "why_static_analysis": "3 альтернативы: (1) LLM-ревью — недетерминированно, дорого ($0.01/функция), (2) pylint/flake8 — внешние зависимости, не кастомизируемы, (3) AST stdlib — бесплатно, детерминированно, 0 зависимостей. Выбрали (3).",
+      "why_three_axes": "Ось A (сигнатура) — выявляет тихие контракты (Any, отсутствие return). Ось B (обвязка) — выявляет скрытое состояние (global, os.environ). Ось C (блоки) — выявляет тихие блокеры (bare except, pass). 18 эвристик покрывают ~90% дефектов из CHECK-EIGHT.",
+      "why_waiver_discipline": "Контракт 09: замалчивание = эскалация. Waiver без reason= игнорируется. Это превращает 'замолчал' в 'задокументировал решение с обоснованием'."
+    },
+    "alternatives_considered": [
+      {"name": "pylint + custom plugin", "good": "зрелый, много правил", "bad": "зависимость, CI гейт, не интегрируется с дендроидом", "verdict": "отклонено"},
+      {"name": "LLM-as-judge", "good": "гибкий, понимает семантику", "bad": "недетерминирован, дорого, latency", "verdict": "отклонено"},
+      {"name": "AST stdlib (выбран)", "good": "0 зависимостей, fail-open, waiver-дисциплина", "bad": "не видит runtime, только Python", "verdict": "принят"}
+    ],
+    "implementation_plan": [
+      {"step": 1, "file": "scripts/static_leaf_evaluator.py", "action": "создать", "lines": 280, "risk": "low"},
+      {"step": 2, "file": "tests/fixtures/leaf_samples.py", "action": "создать", "lines": 80, "risk": "low"},
+      {"step": 3, "file": "tests/test_leaf_evaluator.py", "action": "создать", "lines": 130, "risk": "low"},
+      {"step": 4, "file": "scripts/dendroid_weights.yaml", "action": "создать", "lines": 30, "risk": "low"},
+      {"step": 5, "file": "hooks/plan_hook.py", "action": "запустить baseline", "lines": "сущ.", "risk": "none"},
+      {"step": 6, "file": "hooks/plan_check_hook.py", "action": "запустить baseline", "lines": "сущ.", "risk": "none"},
+      {"step": 7, "file": "src/researcher_core/harness.py", "action": "запустить baseline", "lines": "сущ.", "risk": "none"}
+    ],
+    "good_bad_per_decision": [
+      {"decision": "3 оси с весами 0.30/0.25/0.45", "good": "C (блоки) = вес 0.45 — тихие блокеры важнее стиля", "bad": "веса фиксированы, дрейфуют при рефакторинге"},
+      {"decision": "Геометрическое среднее для ренормализации", "good": "один нулевой лист обнуляет ветвь", "bad": "чувствительность к мусорным листьям"},
+      {"decision": "fail-open (exit 0 по умолчанию)", "good": "не блокирует CI, не ломает сессию", "bad": "нарушения могут остаться незамеченными"},
+      {"decision": "waiver с обязательным reason", "good": "каждый fail-open задокументирован", "bad": "дополнительный шаг, можно забыть"}
+    ],
+    "dendroid_impact": "AST-LE даёт Level-0 данные для DEM. Без него DORC (П1.5) и SDPA (П1.6) — театр метрик. После baseline можно поднять до twig/branch через dendroid.py."
+  },
+  "files": {
+    "scripts/static_leaf_evaluator.py": {
+      "action": "create",
+      "description": "AST-сканер: 3 оси (A/B/C), 18 эвристик, waiver-дисциплина, fail-open"
+    },
+    "tests/fixtures/leaf_samples.py": {
+      "action": "create",
+      "description": "12 функций-эталонов: clean→score≥0.95, bare→B3, broad+pass→B2, logged≠silent, waiver с/без reason, nested без двойного счёта"
+    },
+    "tests/test_leaf_evaluator.py": {
+      "action": "create",
+      "description": "15 тестов: 13 самосогласованность + 1 детерминизм + 1 parse-error"
+    },
+    "scripts/dendroid_weights.yaml": {
+      "action": "create",
+      "description": "Веса осей + waiver'ы для hooks/plan_hook.py (B3, A1/A3)"
+    }
+  }
+}

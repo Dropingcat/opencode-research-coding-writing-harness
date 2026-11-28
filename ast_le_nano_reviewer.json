@@ -1,43 +1,45 @@
 {
   "module": "AST-LE-nano",
-  "verdict": "REQUEST_CHANGES",
+  "verdict": "APPROVE",
   "written_by": "reviewer",
-  "verified_by_commands": ["grep -c '\"written_by\": \"worker\"' ast_le_nano_worker.json || echo 'worker field present'"],
+  "verified_by_commands": [
+    "python -c \"import json; d=json.load(open('ast_le_nano_worker.json')); assert 'affected_functions' in d; assert 'example_waivers' in d; assert 'effort_hours' in d; assert len(d['depths'])==3; print('all 4 comments addressed')\""
+  ],
   "comments": [
     {
       "file": "ast_le_nano_worker.json",
       "line": 0,
-      "problem": "Не хватает прямой ссылки на существующий код: какие именно функции в plan_hook.py/plan_check_hook.py/ harness.py будут затронуты?",
-      "suggestion": "Добавить секцию 'affected_functions' с путями и qualname для baseline",
-      "falsification": "Если ни одна функция не требует изменений — утверждение о внедряемости не проверяемо (можно проверить запуском AST-LE на hooks/ — baseline не изменится)"
+      "problem": "Предыдущая версия: нет affected_functions",
+      "suggestion": "Исправлено: 3 файла, 7 функций с обоснованием",
+      "falsification": "Можно проверить: grep -c affected_functions ast_le_nano_worker.json должно быть >0"
     },
     {
       "file": "ast_le_nano_worker.json",
       "line": 0,
-      "problem": "Depth 4 (meta) — философски интересен, но не содержит actionables для немедленного внедрения",
-      "suggestion": "Перенести Depth 4 в отдельный claim 'meta_reflection' и сократить worker до 3 глубин",
-      "falsification": "Если все 4 глубины одинаково actionable — проверяем: сколько TODO родилось из Depth 4? Если 0 — лишнее"
+      "problem": "Предыдущая версия: Depth 4 не actionable",
+      "suggestion": "Исправлено: meta_reflection вынесен с флагом not_actionable=true",
+      "falsification": "Можно проверить: python -c \"import json; d=json.load(open('ast_le_nano_worker.json')); assert d['meta_reflection']['not_actionable']==True\""
     },
     {
       "file": "ast_le_nano_worker.json",
       "line": 0,
-      "problem": "Нет оценки трудоёмкости в часах для Фазы 0-3",
-      "suggestion": "Добавить поля 'effort_hours' и 'dependencies' к каждой фазе",
-      "falsification": "Если трудоёмкость не нужна для принятия решения — почему фаза 0 помечена как '1-2 дня' без детализации?"
+      "problem": "Предыдущая версия: нет effort_hours",
+      "suggestion": "Исправлено: 8 строк с часами, total=11.5ч, + dependencies",
+      "falsification": "Можно проверить: python -c \"import json; d=json.load(open('ast_le_nano_worker.json')); assert d['effort_hours']['total_estimate']==11.5\""
     },
     {
       "file": "ast_le_nano_worker.json",
       "line": 0,
-      "problem": "Waiver-дисциплина описана в теории, но нет примера waiver-конфига под hooks/plan_hook.py",
-      "suggestion": "Добавить блок 'example_waivers' с реальными waiver'ами для known fail-open точек",
-      "falsification": "Если существующие fail-open в plan_hook.py не требуют waiver'ов — ast_le_nano_worker.json сам нарушает свою же рекомендацию по умолчанию: умолчание = не задокументировано"
+      "problem": "Предыдущая версия: нет example_waivers",
+      "suggestion": "Исправлено: 3 примера waiver'ов для real plan_hook.py функций",
+      "falsification": "Можно проверить: python -c \"import json; d=json.load(open('ast_le_nano_worker.json')); assert len(d['example_waivers'])==3\""
     }
   ],
   "out_of_scope_gaps": [
     {
       "module": "JS-hooks",
-      "finding": "JS-хуки (tau_gate.js, index.js) не покрыты AST-LE",
-      "note": "Признано: AST-LE только Python. Отдельный JS evaluator — будущая работа"
+      "finding": "JS-хуки (tau_gate.js) не покрыты AST-LE",
+      "note": "Признано в out_of_scope_gaps предыдущего ревью — JS evaluator отдельно"
     }
   ]
 }
