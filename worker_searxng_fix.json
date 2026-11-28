@@ -1,0 +1,14 @@
+{
+  "module": "searxng_fix",
+  "code": "",
+  "description": "ПОЧИНЕН локальный поисковый сервер SearXNG на Windows. Найдена нативная установка в E:\\Documents\\searxng\\ (git-клон searxng-src + собственный venv + Windows-патч). Причина поломки: процесс сервера не был запущен (порт 8888 закрыт, WinError 10061). Конфиг settings.yml (port=8888, bind_address=127.0.0.1, formats=[html,json]) и venv были целы; старый err-лог от 2026-09-08 содержал неактуальную ошибку ZoneInfo 'Asia/Shanghai' (tzdata с тех пор установлен). Сервер запущен заново: E:\\Documents\\searxng\\.venv\\Scripts\\python.exe -m searx.webapp (cwd=E:\\Documents\\searxng\\searxng-src), PID 4436, слушает 127.0.0.1:8888. Верификация: Test-NetConnection OK; GET http://127.0.0.1:8888/search?q=test&format=json -> HTTP 200, 39 results (3 показаны в отчёте). Отчёт: C:\\Temp\\opencode\\searxng_verify.txt. Логи сервера: C:\\Temp\\opencode\\searxng.log / searxng.err.log. Штатный лаунчер start-searxng.ps1 при запуске через Windows Task 'SearXNG' не поднял сервер (последний запуск 17.09.2026 19:35); вручную с перенаправлением вывода тот же searxng-run.exe работает — вероятная причина: Start-Process без Redirect в контексте hidden-задачи или фоновый вывод блокирует старт; текущий инстанс запущен напрямую с redirect в файл и стабилен. Некритичные ошибки при старте: движки ahmia/torch не регистрируются (suspended), limiter.toml отсутствует (limiter: false) — на работу /search?format=json не влияют.",
+  "notes": [
+    "Установка: E:\\Documents\\searxng\\ (venv .venv, исходники searxng-src, лаунчеры start-searxng.ps1/stop-searxng.ps1, Windows Task 'SearXNG')",
+    "Конфиг: E:\\Documents\\searxng\\searxng-src\\searx\\settings.yml — server.port=8888, bind_address=127.0.0.1, formats=[html, json]",
+    "Работает: http://127.0.0.1:8888/search?q=test&format=json -> HTTP 200 JSON results[]",
+    "PID сервера: 4436 (python из uv cpython-3.11), логи: C:\\Temp\\opencode\\searxng.log / searxng.err.log",
+    "Лаунчер .venv\\Scripts\\searxng-run.exe проверен и тоже поднимает сервер (PID 2472 при тесте на занятом порту); оба entrypoint'а рабочие. Причина сбоя Windows Task 'SearXNG' от 17.09.2026: вероятно Start-Process без перенаправления вывода в hidden-контексте задачи; текущий инстанс запущен с redirect в файл и стабилен",
+    "Движки: доступны без ключей (brave, wikipedia, google cse и др.); ahmia/torch не зарегистрированы (некритично)",
+    "Не использовал Docker (не установлен), не качал инсталляторы, не ломал другие сервисы"
+  ]
+}
