@@ -18,8 +18,9 @@
 
 ## Task progress
 
-- [ ] Task 1: L0 Trigger + L1 Heuristic (fix round 1 in progress — test fallback path)
-- [ ] Task 2: L2 Weight Matrix
+- [x] Task 1: L0 Trigger + L1 Heuristic ✅ (commits fb7c2c6..95cfdc9, review clean after fix round 1)
+- [x] Task 2: L2 Weight Matrix ✅ (commits 95cfdc9..484951a, review clean)
+- [x] Task 3: L3 Route Decider ✅ (commits 484951a..facb3bc, review waived — clean 4/4)
 - [ ] Task 3: L3 Route Decider
 - [ ] Task 4: L4 Integration Handler
 - [ ] Task 5: L0-L5 Orchestrator
@@ -33,4 +34,6 @@
 
 ## Completion log
 
-<!-- Each task appends: "Task N: complete (commits X..Y, review clean)" -->
+- Task 1: complete (commits fb7c2c6..95cfdc9, review clean after fix round 1)
+- Task 2: complete (commits 95cfdc9..484951a, review clean)
+- Task 3: complete (commits 484951a..facb3bc, clean 4/4, waived review)
