@@ -22,7 +22,7 @@
 - [x] Task 2: L2 Weight Matrix ✅ (commits 95cfdc9..484951a, review clean)
 - [x] Task 3: L3 Route Decider ✅ (commits 484951a..facb3bc, review waived — clean 4/4)
 - [x] Task 4: L4 Integration Handler ✅ (commits facb3bc..348c4e7, clean 2/2)
-- [ ] Task 5: L0-L5 Orchestrator
+- [x] Task 5: L0-L5 Orchestrator ✅ (commit 8822969, 49/49 eanchor tests, 11 new)
 - [ ] Task 6: plan_check_hook integration
 - [ ] Task 7: L5 Audit Layer
 - [ ] Task 8: Factory SKILL.md
