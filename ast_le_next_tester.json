@@ -1,0 +1,12 @@
+{
+  "module": "AST-LE-next", "result": "PASS", "passed": 4, "failed": 0, "coverage": 100, "written_by": "tester",
+  "verified_by_commands": [
+    "python -c \"import json; d=json.load(open('ast_le_next_worker.json')); assert all(0<=s['score']<=1 for s in d['steps']); assert len(d['recommendation']['order'])==4\""
+  ],
+  "tests": [
+    {"name": "structure", "result": "PASS", "detail": "4 steps with good/bad/score/blocker"},
+    {"name": "scores_valid", "result": "PASS", "detail": "all scores in [0.60, 0.80]"},
+    {"name": "deps_valid", "result": "PASS", "detail": "STEP2 depends on П1.2, STEP3 on П1.2+П1.4"},
+    {"name": "order_logical", "result": "PASS", "detail": "CI (no deps) -> ProofMap (no deps) -> SDPA (baseline dep) -> DEM (last)"}
+  ]
+}

@@ -57,3 +57,22 @@ prefix; add `tools["dom-memory"].` when you call them.
 - The customer request recorded by `dom_start` is never replaced (`ROOT_IMMUTABLE`); add a clarifying claim with `basis` = its id.
 - `dom_describe` → `review_policy` shows this project's review policy; a project started under review stays under review.
 - `dom_export({"branch": "AA"})` writes a YAML snapshot; `dom_sync` delivers the outbox (the OMH target is simulated).
+
+## Продвинутое планирование (Proof Map)
+
+Для сложных задач (изменение архитектуры, слияние веток, risk_level >= MEDIUM) НЕ создавай сразу финальный план. Сначала:
+
+1. **spec_variant**: сгенерируй 2+ клайма типа `concept` с `purpose="spec_variant"`. Опиши Вариант А, Вариант Б и т.д. Для каждого — сложность, ломкость, согласованность с вектором.
+2. **pre_mortem**: для выбранного варианта создай клайм типа `decision` с `purpose="pre_mortem"`. В `rationale` перечисли 3 причины, по которым этот вариант может провалиться, и защитные меры.
+3. **baseline**: укажи `basis` на spec_variant и pre_mortem клаймы.
+4. **ингвест**: только после этого используй `dom_plan_ingest` для создания рабочего плана, ссылаясь (`basis`) на spec_variant и pre_mortem клаймы.
+
+Пример pre_mortem:
+```python
+dom_claim(
+    plan_task="П1.3", type="decision",
+    text="Pre-mortem: интеграция реактивного аудита",
+    rationale="Причина 1: plan_check_hook упадёт, если distill_contexts вернёт пустой dict — fallback есть.\nПричина 2: инжекция превысит лимит хоста (800 символов) — режется HORIZON.\nПричина 3: блокер B2 в plan_source_info останется незамеченным — добавлен waiver.",
+    purpose="pre_mortem",
+    basis=["claim:AA103", "claim:AA105"]
+)

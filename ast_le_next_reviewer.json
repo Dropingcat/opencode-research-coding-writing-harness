@@ -1,0 +1,8 @@
+{
+  "module": "AST-LE-next", "verdict": "APPROVE", "written_by": "reviewer",
+  "verified_by_commands": ["python -c \"import json; d=json.load(open('ast_le_next_worker.json')); assert len(d['steps'])==4; print('ok')\""],
+  "comments": [
+    {"file": "ast_le_next_worker.json", "line": 0, "problem": "STEP2-DEM score 0.60, blocker 1 — избыточен для 3 модулей", "suggestion": "Отложить до 5+ модулей, как указано", "falsification": "Можно проверить: в hooks/ сейчас 2 файла + src/ — недостаточно для 4 уровней"},
+    {"file": "ast_le_next_worker.json", "line": 0, "problem": "STEP3-SDPA требуется изменение plan_check_hook — риск сломать существующий duty cycle", "suggestion": "Добавить fallback: если leaves.json нет — inject'ить без HISTORY", "falsification": "Без fallback отсутствие leaves.json сломает инжекцию"}
+  ]
+}
