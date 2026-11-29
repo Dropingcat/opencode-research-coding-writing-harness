@@ -21,8 +21,7 @@
 - [x] Task 1: L0 Trigger + L1 Heuristic ✅ (commits fb7c2c6..95cfdc9, review clean after fix round 1)
 - [x] Task 2: L2 Weight Matrix ✅ (commits 95cfdc9..484951a, review clean)
 - [x] Task 3: L3 Route Decider ✅ (commits 484951a..facb3bc, review waived — clean 4/4)
-- [ ] Task 3: L3 Route Decider
-- [ ] Task 4: L4 Integration Handler
+- [x] Task 4: L4 Integration Handler ✅ (commits facb3bc..348c4e7, clean 2/2)
 - [ ] Task 5: L0-L5 Orchestrator
 - [ ] Task 6: plan_check_hook integration
 - [ ] Task 7: L5 Audit Layer
@@ -37,3 +36,4 @@
 - Task 1: complete (commits fb7c2c6..95cfdc9, review clean after fix round 1)
 - Task 2: complete (commits 95cfdc9..484951a, review clean)
 - Task 3: complete (commits 484951a..facb3bc, clean 4/4, waived review)
+- Task 4: complete (commits facb3bc..348c4e7, clean 2/2)
