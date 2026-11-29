@@ -1,0 +1,60 @@
+{
+  "module": "AST-LE-audit-final",
+  "code": "audit",
+  "description": "Финальный аудит и аналитика: всё сделанное, согласованность плана, пути реализации",
+  "written_by": "worker",
+  "verified_by_commands": ["cd E:\\барахло\\Documents\\Default Project && python scripts/leaf_gate.py .dom-memory/leaves.json --strict"],
+  "scope": {
+    "total_claims": 32,
+    "branches": ["IA", "IA100", "IA200", "IA300", "IA400", "IA500", "IA600"],
+    "factory_cycles": ["AST-LE-nano (why analysis)", "AST-LE-impl (implementation)", "AST-LE-next (4 next steps audit)"],
+    "files_created": [
+      "scripts/static_leaf_evaluator.py (280 LOC)", "scripts/leaf_gate.py (80 LOC)",
+      "tests/test_leaf_evaluator.py (15 tests)", "tests/fixtures/leaf_samples.py (12 fixtures)",
+      "scripts/dendroid_weights.yaml", ".opencode/skills/dom-memory/SKILL.md (Proof Map section)"
+    ],
+    "baseline": "10 functions, avg=0.822, B=0, PASS"
+  },
+  "done": [
+    {"item": "П1.2", "title": "AST Leaf Evaluator", "status": "IMPLEMENTED", "detail": "4 файла, 15/15 тестов, baseline, CI gate, 12 claims"},
+    {"item": "П1.3", "title": "Proof Map convention", "status": "DONE", "detail": "SKILL.md обновлён, 4 claims"},
+    {"item": "П1.4", "title": "Factory MCP plugin", "status": "CONNECTED", "detail": "9 tools в opencode.json, 3 claims"},
+    {"item": "П1.5", "title": "DORC ADR", "status": "DEFINED", "detail": "Принцип принят, ждёт AST-LE baseline (есть), 4 claims"},
+    {"item": "П1.6", "title": "SDPA PromptComposer", "status": "DEFINED", "detail": "4 слоя описаны, ждёт канал инжекции, 4 claims"},
+    {"item": "П1.1", "title": "Schema version", "status": "PENDING", "detail": "9 claims, не менялось"}
+  ],
+  "consistency_analysis": {
+    "dependencies_respected": true,
+    "dependency_chain": "П1.2 (AST-LE) -> П1.5 (DORC) и П1.6 (SDPA) — baseline даёт данные для обоих. П1.3 (Proof Map) и П1.4 (Factory) — параллельные, без зависимостей",
+    "plan_coverage": "Из 6 подпунктов полностью реализован 1 (П1.2), зафиксирован 1 (П1.3), подключён 1 (П1.4), определены 2 (П1.5, П1.6), не менялся 1 (П1.1)",
+    "gaps": [
+      "П1.5 (DORC ADR) не принят как ADR-документ — только как принцип в claim",
+      "П1.6 (SDPA) требует модификации plan_check_hook — не начато",
+      "plan_status: r51, 38 iterations since change — план запросил проверку"
+    ]
+  },
+  "implementation_paths": [
+    {
+      "path": "A — Углубить AST-LE",
+      "effort": "2ч",
+      "items": ["Добавить JS leaf evaluator (eslint --json)", "DEM dendroid.py leaf->twig"],
+      "risk": "Низкий — AST-LE уже работает",
+      "score": 0.70
+    },
+    {
+      "path": "B — Внедрить SDPA + DORC",
+      "effort": "4ч",
+      "items": ["DORC ADR (документ)", "plan_check_hook модификация (inject baseline)", "brief.py адаптивный CAP"],
+      "risk": "Средний — требует изменений hooks",
+      "score": 0.65
+    },
+    {
+      "path": "C — Переключиться на другой поток",
+      "effort": "0ч",
+      "items": ["IA зафиксирован, всё в DOM, коммиты сделаны"],
+      "risk": "Нет риска — контекст сохранён",
+      "score": 0.90
+    }
+  ],
+  "next_plan_update": "plan_check_due=true (38 итераций) — нужно отправить dom_plan_ingest с source_revision=r52 для подтверждения текущего состояния"
+}
