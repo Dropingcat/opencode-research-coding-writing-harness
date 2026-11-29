@@ -43,20 +43,28 @@ class TestRegistry(unittest.TestCase):
 
 
 class TestExecuteHeuristic(unittest.TestCase):
-    def test_fallback_on_factory_error(self):
-        """execute_heuristic returns HeuristicResult with weight in [0,1] even when factory fails."""
-        concept = {"concept_id": "c1", "claim_text": "bad input"}
-        result = execute_heuristic("E14", concept)
+    def test_fallback_and_unknown_heuristic(self):
+        """Fallback: unknown heuristic returns UNSUPPORTED with weight=0; known heuristics always return weight in [0,1]."""
 
+        # Case 1: valid heuristic with normal input — normal execution
+        result = execute_heuristic("E14", {"concept_id": "c1", "claim_text": "bad input"})
         self.assertIsInstance(result, HeuristicResult)
         self.assertEqual(result.heuristic_id, "E14")
         self.assertGreaterEqual(result.weight, 0.0)
         self.assertLessEqual(result.weight, 1.0)
 
+        # Case 2: unknown heuristic triggers fallback — UNSUPPORTED, weight=0
+        result = execute_heuristic("E99", {"concept_id": "c1", "name": "test"})
+        self.assertIsInstance(result, HeuristicResult)
+        self.assertEqual(result.heuristic_id, "E99")
+        self.assertEqual(result.verdict, "UNSUPPORTED")
+        self.assertEqual(result.weight, 0.0)
+        self.assertGreater(len(result.blind_spots), 0)
+
     def test_verdict_is_expected_string(self):
-        """Verdict is one of OVERKILL, NOT_OVERKILL, UNCERTAIN."""
+        """Verdict is one of OVERKILL, NOT_OVERKILL, UNCERTAIN, UNSUPPORTED."""
         result = execute_heuristic("E14", {"concept_id": "c1"})
-        self.assertIn(result.verdict, ("OVERKILL", "NOT_OVERKILL", "UNCERTAIN"))
+        self.assertIn(result.verdict, ("OVERKILL", "NOT_OVERKILL", "UNCERTAIN", "UNSUPPORTED"))
 
 
 class TestRunHeuristics(unittest.TestCase):

@@ -182,11 +182,11 @@ def execute_heuristic(heuristic_id: str, concept: dict) -> HeuristicResult:
     try:
         fn = HEURISTIC_REGISTRY.get(heuristic_id)
         if fn is None:
-            # Unknown heuristic — return fallback
+            # Unknown heuristic — return fallback (UNSUPPORTED, no confidence)
             return HeuristicResult(
                 heuristic_id=heuristic_id,
-                verdict="UNCERTAIN",
-                weight=0.5,
+                verdict="UNSUPPORTED",
+                weight=0.0,
                 sources_cited=0,
                 blind_spots=[f"unknown heuristic: {heuristic_id}"],
                 raw_output={"error": f"no such heuristic: {heuristic_id}"},
