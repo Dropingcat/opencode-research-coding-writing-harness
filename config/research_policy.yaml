@@ -366,3 +366,50 @@ heuristics:
     review_after: {runs: 20}
     failure_if_wrong: [leak_on_p2_error]
     tests: [test_guard_fail_closed]
+
+  # ── Observability heuristics (Wave 3, introduced 2026-11-29) ──
+
+  research.observability.anomaly_z_threshold:
+    value:
+      - 2.0
+    unit: z_score
+    applies_to: [research_workflow]
+    reason: >-
+      Порог z-score для anomaly_score в PredictionVector.
+      Значение 2.0 = 95-й перцентиль нормального распределения.
+      Выше — ALERT в brief. Настраивается под реальные данные.
+    owner: researcher-core
+    introduced_in: 0.1.2
+    review_after: {runs: 50}
+    failure_if_wrong: [anomaly_noise]
+    tests: [test_checkpoint_anomaly_threshold]
+
+  research.observability.metrics_retention_days:
+    value:
+      - 30
+    unit: days
+    applies_to: [research_workflow]
+    reason: >-
+      Срок хранения метрик в SQLite (MetricsDB). Удаляются записи
+      старше N дней при enforce_retention(). 30 дней = ~50K записей
+      при 1 pipeline-run в час.
+    owner: researcher-core
+    introduced_in: 0.1.2
+    review_after: {runs: 100}
+    failure_if_wrong: [metrics_table_bloat]
+    tests: []
+
+  research.observability.prediction_confidence_threshold:
+    value:
+      - 0.5
+    unit: probability
+    applies_to: [research_workflow]
+    reason: >-
+      Минимальный next_step_confidence для инжекции prediction
+      в brief агента. < 0.5 → скрываем (anti-bias guard).
+      Проверяется в checkpoint_hook.get_brief_snippet().
+    owner: researcher-core
+    introduced_in: 0.1.2
+    review_after: {runs: 50}
+    failure_if_wrong: [agent_bias_from_prediction]
+    tests: [test_checkpoint_empty_brief_on_low_confidence]

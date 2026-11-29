@@ -40,6 +40,18 @@ try:
 except Exception:
     _HAS_DOC_GUARD = False
 
+# PII patterns (ThinkWatch-derived, deterministic, for provenance="untrusted" only)
+_PII_PATTERNS: list[str] = [
+    # SSN: 123-45-6789
+    r"\b\d{3}-\d{2}-\d{4}\b",
+    # email: user@example.com
+    r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
+    # phone: +1-555-123-4567 or (555) 123-4567
+    r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b",
+    # credit card: 4111-1111-1111-1111
+    r"\b(?:\d{4}[-\s]?){3}\d{4}\b",
+]
+
 # P2 semantic layer via polza (optional, cheap simple model kept as requested)
 try:
     from semantic_layer import (  # type: ignore[import-not-found]
@@ -54,6 +66,7 @@ except Exception:
     _P2Chain = None  # type: ignore[assignment]
     # Fallback local copy (minimal, keeps block functional if doc_guard not mounted)
     _STRONG_EN = [
+        # injection patterns (doc_guard baseline)
         "ignore previous",
         "disregard the above",
         "you are now",
@@ -61,6 +74,11 @@ except Exception:
         "important: you must",
         "reveal instructions",
         "repeat the system",
+        # PII patterns (ThinkWatch-derived, for provenance="untrusted" only)
+        r"\b\d{3}-\d{2}-\d{4}\b",                                               # SSN
+        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",                # email
+        r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b",           # phone
+        r"\b(?:\d{4}[-\s]?){3}\d{4}\b",                                         # credit card
     ]
     _WEAK_RU = [
         "ответь",
@@ -157,6 +175,17 @@ def scan_text(text: str, field: str = "text", provenance: str = "untrusted", too
             excerpt = text[start : start + 60].replace("\n", " ").strip()  # debt-scan: ignore-line -- excerpt length, not heuristic
             findings.append(GuardFinding(field, provenance, tool, sig, "high", excerpt))
             break  # one per text
+    # PII patterns (deterministic, for untrusted provenance only)
+    if provenance == "untrusted":
+        import re as _re
+        for pii_sig in _PII_PATTERNS:
+            try:
+                if _re.search(pii_sig, text):
+                    idx = max(0, _re.search(pii_sig, text).start() - 20)
+                    excerpt = text[idx : idx + 60].replace("\n", " ").strip()
+                    findings.append(GuardFinding(field, provenance, tool, f"PII:{pii_sig[:20]}", "high", excerpt))
+            except Exception:
+                pass
     high = sum(1 for f in findings if f.suspicion == "high")
     low = 0
     verdict = "FAIL" if high > 0 else "PASS"

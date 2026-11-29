@@ -3,15 +3,25 @@
 This module gives R0 a cheap alternative to repeated agent review: deterministic
 black-box traces plus small invariant checks. The SUT does not need to know about
 the checker; tests feed recorded events to the harness.
+
+Checkpoint integration:
+  - After record(), calls CheckpointRunner.on_event() if runner is attached.
+  - checkpoint_hook.py collects metrics + Markov + prediction vector.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Optional, Sequence
 
 from researcher_core.r0.events import _deep_freeze
+
+# Forward reference — импорт checkpoint_hook опционален
+try:
+    from researcher_core.checkpoint_hook import CheckpointRunner
+except ImportError:
+    CheckpointRunner = None  # type: ignore[assignment]
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,18 +46,42 @@ class InvariantViolation:
 
 
 class TraceAuditor:
-    """Passive sidecar-style observer over an immutable event trace."""
+    """Passive sidecar-style observer over an immutable event trace.
 
-    def __init__(self, events: Iterable[AuditEvent] = ()) -> None:
+    Если передан checkpoint_runner, каждый record() также отправляет
+    событие в CheckpointRunner.on_event() для сбора метрик и предсказаний.
+    """
+
+    def __init__(
+        self,
+        events: Iterable[AuditEvent] = (),
+        checkpoint_runner: Optional[CheckpointRunner] = None,
+    ) -> None:
         self._events = tuple(events)
+        self._checkpoint = checkpoint_runner
 
     @property
     def events(self) -> tuple[AuditEvent, ...]:
         return self._events
 
-    def record(self, event_type: str, correlation_id: str, payload: Mapping[str, Any] | None = None) -> "TraceAuditor":
-        event = AuditEvent(event_type=event_type, correlation_id=correlation_id, payload=payload or {})
-        return TraceAuditor((*self._events, event))
+    def record(
+        self,
+        event_type: str,
+        correlation_id: str,
+        payload: Mapping[str, Any] | None = None,
+    ) -> "TraceAuditor":
+        event = AuditEvent(
+            event_type=event_type,
+            correlation_id=correlation_id,
+            payload=payload or {},
+        )
+        # Checkpoint integration: fail-open, не ломает record()
+        if self._checkpoint is not None:
+            try:
+                self._checkpoint.on_event(event_type, correlation_id)
+            except Exception:
+                pass
+        return TraceAuditor((*self._events, event), checkpoint_runner=self._checkpoint)
 
     def require_input_output_pairs(
         self,

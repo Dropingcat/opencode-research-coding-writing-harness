@@ -33,7 +33,74 @@
 
 Перед migration и важным run создаётся SQLite online backup и manifest. Artifact directory копируется content-addressed или сохраняется отдельно. Recovery регулярно тестируется, а не только описывается.
 
-## 7. Runbook: зависший run
+## 8. Feedback-Prediction Loop (Wave 1-3, 2026-11-29)
+
+Система runtime-метрик, предсказания шагов и аудита. 0 внешних зависимостей.
+
+### 8.1 Компоненты
+
+| Компонент | Файл | Назначение |
+|-----------|------|------------|
+| **MetricsObserver** | `src/researcher_core/observability.py` | Port-wrapper: duration/entity_count → SQLite |
+| **ActionStitcher** | `src/researcher_core/predictive_planner.py` | Markov chain 6×6 для 6 состояний pipeline |
+| **PredictionVector** | `src/researcher_core/prediction_vector.py` | 5-dim вектор (completion, confidence, similarity, anomaly, risk) |
+| **CheckpointRunner** | `src/researcher_core/checkpoint_hook.py` | Центральный координатор 4 слоёв |
+| **PII guard** | `src/researcher_core/guard.py` | PII-паттерны (email, SSN, phone, card) для untrusted |
+| **verify_chain** | `scripts/verify_chain.py` | Верификация hash-цепи EventEnvelope |
+
+### 8.2 Схема данных SQLite
+
+Таблица `metrics` (рядом с `state`, `events`, `outbox`):
+```sql
+CREATE TABLE IF NOT EXISTS metrics (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    operation TEXT NOT NULL,
+    event_type TEXT NOT NULL DEFAULT '',
+    duration_ms REAL NOT NULL,
+    entity_count INTEGER NOT NULL DEFAULT 0,
+    timestamp_ms INTEGER NOT NULL,
+    correlation_id TEXT
+);
+```
+
+Таблица `prediction_cache`:
+```sql
+CREATE TABLE IF NOT EXISTS prediction_cache (
+    key TEXT PRIMARY KEY,
+    completion_probability REAL NOT NULL DEFAULT 0,
+    next_step_confidence REAL NOT NULL DEFAULT 0,
+    trajectory_similarity REAL NOT NULL DEFAULT 0,
+    anomaly_score REAL NOT NULL DEFAULT 0,
+    risk_score REAL NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL
+);
+```
+
+### 8.3 Интеграция с harness
+
+```python
+# runtime.py
+checkpoint = CheckpointRunner(db=metrics_db, stitcher=stitcher)
+auditor = TraceAuditor(checkpoint_runner=checkpoint)
+# Каждый record() вызывает checkpoint.on_event()
+
+# После execute порта:
+checkpoint.on_command("CLAIM_ADMITTED", duration_ms=12.3, entity_count=5)
+# → SQLite + Markov + PredictionVector + hooks
+```
+
+### 8.4 Anti-bias guard
+
+Prediction инжектится в brief агента только если `next_step_confidence >= 0.5`.
+При anomaly > 2.0 или risk > 0.7 — ALERT независимо от confidence.
+
+### 8.5 Pipeline состояния Markov
+
+```
+init → extract → validate → verify → synthesize → report
+```
+
+Seed-матрица (12 переходов) для холодного старта. Обновляется online.
 
 1. Проверить phase, active operations, lease expiry и outbox age.
 2. Не менять таблицы вручную.

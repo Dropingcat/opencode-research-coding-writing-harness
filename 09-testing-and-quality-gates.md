@@ -22,9 +22,19 @@ Repositories, adapters, plugins, tools, ModelGateway и schemas.
 
 SQLite transaction, outbox, controller slice, recovery, legacy subprocess adapter.
 
-### Golden
+### Rivulet
 
 Canonical graph/status/reason codes на synthetic и malina fixtures.
+
+### Feedback-Prediction Loop (44 теста)
+
+3 test suites, 0.18s:
+
+| Suite | Файл | Тестов | Что проверяет |
+|-------|------|--------|---------------|
+| Unit | `tests/test_feedback_prediction.py` | 12 | Markov, PredictionVector, guard PII, LCS |
+| Integration | `tests/test_integration_checkpoint.py` | 13 | CheckpointRunner + TraceAuditor + SQLite |
+| Rivulet | `tests/test_rivulet_feedback_prediction.py` | 19 | Regression: metrics, markov, vector, policy thresholds |
 
 ### End-to-end
 
