@@ -22,10 +22,42 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import uuid
 from dataclasses import dataclass, field, asdict
+from pathlib import Path
 from typing import Any
+
+# C1+I1: adaptive criteria persistence helpers
+_CRITERIA_DIR = Path(__file__).resolve().parents[1] / "data"
+_CRITERIA_FILE = _CRITERIA_DIR / "adaptive_criteria.json"
+
+
+def _load_adaptive_criteria(path: str | None = None) -> dict:
+    """Load adaptive criteria from JSON. C1: create dir if missing."""
+    p = Path(path) if path else _CRITERIA_FILE
+    if not p.exists():
+        _CRITERIA_DIR.mkdir(parents=True, exist_ok=True)  # C1 fix
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def _save_adaptive_criteria(data: dict, path: str | None = None) -> bool:
+    """Atomic write (temp -> rename). I1 fix."""
+    import tempfile
+    p = Path(path) if path else _CRITERIA_FILE
+    try:
+        _CRITERIA_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(p)
+        return True
+    except OSError:
+        return False
 
 from eanchor_trigger import detect_spec_variant, ConceptCandidate
 from eanchor_heuristic import run_heuristics, HeuristicBundle
@@ -153,25 +185,47 @@ def run_pipeline(
         else:
             trace.concept = candidate
 
-        # ---- L1: run_heuristics ----
-        trace.bundle = run_heuristics(concept_dict)
-
-        # ---- L2: compute_weights ----
-        if mode in ("full", "deep"):
-            trace.matrix = compute_weights(trace.bundle)
-        elif mode == "recheck":
-            trace.matrix = compute_weights(trace.bundle)
-
-        # ---- L3: decide_route ----
-        if trace.matrix is not None:
-            trace.decision = decide_route(trace.matrix)
+        # ---- L1: run_heuristics (skip for numeric/variable/metric blocks) ----
+        if block_type in ("numeric", "variable"):
+            # C2: data blocks skip heavyweight L1-L3
+            trace.matrix = WeightMatrix(
+                concept_id=concept_dict.get("concept_id", ""),
+                verdict="DEFER",
+                confidence=1.0,
+            )
+            trace.decision = RouteDecision(
+                verdict="DEFER", rationale=f"data block ({block_type}) — skip heuristics",
+                next_steps=["Record numeric/variable claim directly"],
+            )
         else:
-            # fast mode — build a decision from heuristic bundle without matrix
-            trace.decision = _decision_from_bundle(trace.concept, trace.bundle)
+            trace.bundle = run_heuristics(concept_dict)
 
-        # ---- L4: integrate ----
+            # ---- L2: compute_weights ----
+            if mode in ("full", "deep"):
+                trace.matrix = compute_weights(trace.bundle)
+            elif mode == "recheck":
+                trace.matrix = compute_weights(trace.bundle)
+
+            # ---- L3: decide_route ----
+            if trace.matrix is not None:
+                trace.decision = decide_route(trace.matrix)
+            else:
+                # fast mode — build a decision from heuristic bundle without matrix
+                trace.decision = _decision_from_bundle(trace.concept, trace.bundle)
+
+        # ---- L4: integrate + feedback loop (C3: feedback runs in full/deep) ----
         if mode in ("full", "deep") and trace.decision is not None:
             trace.integration = integrate(trace.decision, concept_dict)
+            # C3: feedback loop runs in L4 (was L5 deep-only)
+            try:
+                from auto_claim import feedback_loop as _feedback_loop
+                user_text = concept_dict.get("source_text", "")
+                _criteria_file = concept_dict.get("_criteria_file", "data/adaptive_criteria.json")
+                if user_text.strip():
+                    _ops = _feedback_loop(user_text, [], _load_adaptive_criteria(_criteria_file))
+                    _save_adaptive_criteria(_criteria_file, _GLOBAL_CRITERIA)
+            except ImportError:
+                pass  # fail-open
 
         # ---- L5: escalation check — deep mode only ----
         if mode == "deep" and trace.decision is not None:
